@@ -1,0 +1,24 @@
+{
+  "name": "bhraman",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Bhraman \u2014 predictive tourist-safety copilot with living geofences",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @bhraman/shared -w @bhraman/engine && npm run build -w @bhraman/api -w @bhraman/worker -w @bhraman/web",
+    "test": "npm test -w @bhraman/engine",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:api": "npm run dev -w @bhraman/api",
+    "dev:worker": "npm run dev -w @bhraman/worker",
+    "dev:web": "npm run dev -w @bhraman/web",
+    "db:migrate": "npm run migrate -w @bhraman/api",
+    "replay": "npm start -w @bhraman/replay --"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+# personal build plan – not part of the repo
+daywise.txt
+# Claude Code context – local only
+CONTEXT.txt
+CLAUDE.md
