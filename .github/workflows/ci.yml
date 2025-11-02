@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db: { image: postgis/postgis:16-3.4, env: { POSTGRES_PASSWORD: pg, POSTGRES_DB: bhraman }, ports: ["5432:5432"], options: "--health-cmd pg_isready --health-interval 5s" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build -w @bhraman/shared -w @bhraman/engine
+      - run: npm test                                   # 87 engine tests incl. the 70 replay cases
+      - run: npm run replay -- report                   # regenerates docs/test-results.*
+      - run: npx tsc -p apps/api/tsconfig.json --noEmit && npx tsc -p apps/worker/tsconfig.json --noEmit
+      - run: npm run migrate -w @bhraman/api
+        env: { DATABASE_URL: "postgres://postgres:pg@localhost:5432/bhraman", JWT_SECRET: "ci-secret-ci-secret-ci-secret-0000" }
+      - run: npm run build -w @bhraman/web

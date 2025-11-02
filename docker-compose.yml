@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment: { POSTGRES_USER: bhraman, POSTGRES_PASSWORD: bhraman, POSTGRES_DB: bhraman }
+    ports: ["5432:5432"]
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U bhraman"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  api:
+    build: { context: ., target: api }
+    env_file: .env
+    environment: { DATABASE_URL: "postgres://bhraman:bhraman@db:5432/bhraman", REDIS_URL: "redis://redis:6379" }
+    ports: ["8080:8080"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+  worker:
+    build: { context: ., target: worker }
+    env_file: .env
+    environment: { DATABASE_URL: "postgres://bhraman:bhraman@db:5432/bhraman", REDIS_URL: "redis://redis:6379" }
+    depends_on: [api]
+  web:
+    build: { context: ., target: web, args: { VITE_API_URL: "http://localhost:8080" } }
+    ports: ["5173:80"]
+volumes: { pg: {} }
