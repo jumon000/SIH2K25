@@ -1,0 +1,31 @@
+{
+  "name": "@bhraman/api",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate": "tsx src/scripts/migrate.ts",
+    "seed": "tsx src/scripts/seed.ts"
+  },
+  "dependencies": {
+    "@bhraman/engine": "0.1.0",
+    "@bhraman/shared": "0.1.0",
+    "@fastify/cors": "^10.0.0",
+    "@fastify/jwt": "^9.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "@fastify/formbody": "^8.0.0",
+    "@socket.io/redis-adapter": "^8.3.0",
+    "bullmq": "^5.20.0",
+    "fastify": "^5.0.0",
+    "ioredis": "^5.4.0",
+    "pg": "^8.13.0",
+    "socket.io": "^4.8.0",
+    "twilio": "^5.3.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "@types/pg": "^8.11.0", "@types/geojson": "^7946.0.14", "tsx": "^4.19.0", "typescript": "^5.6.0" }
+}
