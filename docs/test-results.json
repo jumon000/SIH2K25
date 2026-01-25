@@ -1,0 +1,4572 @@
+[
+ {
+  "case": {
+   "id": "FT-01",
+   "type": "field",
+   "site": "nit_silchar",
+   "loc": "Back gate → Silchar–Hailakandi road",
+   "lat": 24.7552,
+   "lon": 92.7978,
+   "date": "2025-11-03",
+   "time": "22:40",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 3,
+    "gust": 5.8,
+    "temp": 24.6,
+    "code": 0,
+    "sunset": "16:37",
+    "sky": "Clear"
+   },
+   "expected": "ADVISORY",
+   "user": "Aarav Menon"
+  },
+  "result": {
+   "id": "FT-01",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 4,
+    "level": "ADVISORY",
+    "reasons": [
+     "Late night",
+     "Outside safe boundary, no itinerary"
+    ],
+    "signals": [
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 1
+    },
+    "zone": {
+     "id": "nit_silchar:campus",
+     "name": "Campus safe boundary",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-02",
+   "type": "field",
+   "site": "nit_silchar",
+   "loc": "Campus pond, east bank",
+   "lat": 24.759,
+   "lon": 92.7905,
+   "date": "2025-10-01",
+   "time": "18:15",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 16.2,
+    "gust": 5.4,
+    "temp": 27.4,
+    "code": 2,
+    "sunset": "17:05",
+    "sky": "Partly cloudy"
+   },
+   "expected": "WARNING",
+   "user": "Ishita Patnaik"
+  },
+  "result": {
+   "id": "FT-02",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Rain",
+     "Still 20 min"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 20 min"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "nit_silchar:pond",
+     "name": "Campus pond edge",
+     "kind": "water_edge"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-03",
+   "type": "field",
+   "site": "nit_silchar",
+   "loc": "Academic block → Hostel road",
+   "lat": 24.7577,
+   "lon": 92.7923,
+   "date": "2025-11-12",
+   "time": "11:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 15.1,
+    "temp": 28.6,
+    "code": 0,
+    "sunset": "16:32",
+    "sky": "Clear"
+   },
+   "expected": "SAFE",
+   "user": "Rohan Deka"
+  },
+  "result": {
+   "id": "FT-03",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 2,
+    "level": "SAFE",
+    "reasons": [
+     "Outside safe boundary, no itinerary"
+    ],
+    "signals": [
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 1
+    },
+    "zone": {
+     "id": "nit_silchar:hostel",
+     "name": "Hostel zone (night curfew)",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-04",
+   "type": "field",
+   "site": "nit_silchar",
+   "loc": "Main gate → Silchar town (auto)",
+   "lat": 24.76,
+   "lon": 92.79,
+   "date": "2025-11-20",
+   "time": "15:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 17.3,
+    "temp": 27.8,
+    "code": 0,
+    "sunset": "16:30",
+    "sky": "Clear"
+   },
+   "expected": "SAFE",
+   "user": "Meera Nair"
+  },
+  "result": {
+   "id": "FT-04",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [
+     {
+      "key": "itinerary",
+      "points": -1,
+      "label": "On registered itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "nit_silchar:campus",
+     "name": "Campus safe boundary",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-05",
+   "type": "field",
+   "site": "kovalam",
+   "loc": "Lighthouse Beach – no-swim buffer",
+   "lat": 8.3832,
+   "lon": 76.9786,
+   "date": "2025-10-14",
+   "time": "19:06",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 25.2,
+    "gust": 7.2,
+    "temp": 25.2,
+    "code": 3,
+    "sunset": "18:06",
+    "sky": "Overcast",
+    "wave": 1.12,
+    "wave_max": 1.18,
+    "tide": 0.33
+   },
+   "expected": "WARNING",
+   "user": "Kabir Shetty"
+  },
+  "result": {
+   "id": "FT-05",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "kovalam:noswim",
+     "name": "Lighthouse Beach no-swim buffer",
+     "kind": "no_swim"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "wet & slippery",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-06",
+   "type": "field",
+   "site": "kovalam",
+   "loc": "Lighthouse rocks approach path",
+   "lat": 8.3822,
+   "lon": 76.98,
+   "date": "2025-10-15",
+   "time": "18:25",
+   "conditions": {
+    "hour_precip": 0.2,
+    "day_precip": 23.7,
+    "gust": 9.7,
+    "temp": 25.2,
+    "code": 51,
+    "sunset": "18:05",
+    "sky": "Light drizzle",
+    "wave": 1.52,
+    "wave_max": 1.62,
+    "tide": 0.45
+   },
+   "expected": "WARNING",
+   "user": "Ananya Das",
+   "designed": "ADVISORY",
+   "revision": "Designed ADVISORY. 23.7 mm rain that day triggers the AI \"wet & slippery\" +1 on the rocks zone."
+  },
+  "result": {
+   "id": "FT-06",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "kovalam:rocks",
+     "name": "Lighthouse rocks",
+     "kind": "rocks"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "wet & slippery",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-07",
+   "type": "field",
+   "site": "kovalam",
+   "loc": "Hawa Beach café strip",
+   "lat": 8.3868,
+   "lon": 76.9752,
+   "date": "2025-10-23",
+   "time": "19:20",
+   "conditions": {
+    "hour_precip": 8.1,
+    "day_precip": 40.9,
+    "gust": 21.2,
+    "temp": 23,
+    "code": 65,
+    "sunset": "18:02",
+    "sky": "Heavy rain",
+    "wave": 1.88,
+    "wave_max": 2.16,
+    "tide": 0.1
+   },
+   "expected": "CRITICAL",
+   "user": "Vihaan Kharkongor"
+  },
+  "result": {
+   "id": "FT-07",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 8,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Rain",
+     "Check-in missed"
+    ],
+    "signals": [
+     {
+      "key": "checkin_missed",
+      "points": 5,
+      "label": "Check-in missed"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 5
+    },
+    "zone": {
+     "id": "kovalam:hawa",
+     "name": "Hawa Beach promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wave 1.9 m – push inland",
+    "after sunset – visibility",
+    "wave 1.9 m – push inland",
+    "after sunset – visibility",
+    "wet & slippery",
+    "wave 1.9 m – push inland",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-08",
+   "type": "field",
+   "site": "kovalam",
+   "loc": "Hawa Beach promenade",
+   "lat": 8.387,
+   "lon": 76.975,
+   "date": "2025-11-04",
+   "time": "11:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 48.2,
+    "temp": 30.2,
+    "code": 2,
+    "sunset": "17:59",
+    "sky": "Partly cloudy",
+    "wave": 1.22,
+    "wave_max": 1.28,
+    "tide": 0.53
+   },
+   "expected": "SAFE",
+   "user": "Sara Fernandes"
+  },
+  "result": {
+   "id": "FT-08",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "kovalam:hawa",
+     "name": "Hawa Beach promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-09",
+   "type": "field",
+   "site": "puri",
+   "loc": "Golden Beach – high-wave zone",
+   "lat": 19.796,
+   "lon": 85.829,
+   "date": "2026-07-07",
+   "time": "19:19",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 2.3,
+    "gust": 51.8,
+    "temp": 29.3,
+    "code": 3,
+    "sunset": "18:29",
+    "sky": "Overcast",
+    "wave": 2.12,
+    "wave_max": 2.3,
+    "tide": -0.01
+   },
+   "expected": "WARNING",
+   "user": "Arjun Barman"
+  },
+  "result": {
+   "id": "FT-09",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Strong gusts",
+     "Rough sea"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 2,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "puri:highwave",
+     "name": "Golden Beach waterline (high-wave)",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wave 2.1 m – push inland",
+    "after sunset – visibility",
+    "wave 2.1 m – push inland",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-10",
+   "type": "field",
+   "site": "puri",
+   "loc": "Golden Beach – waterline zone",
+   "lat": 19.7965,
+   "lon": 85.8285,
+   "date": "2025-10-16",
+   "time": "17:52",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.1,
+    "gust": 12.2,
+    "temp": 27.9,
+    "code": 0,
+    "sunset": "17:22",
+    "sky": "Clear",
+    "wave": 0.94,
+    "wave_max": 0.98,
+    "tide": 1.09
+   },
+   "expected": "WARNING",
+   "user": "Diya Mohanty"
+  },
+  "result": {
+   "id": "FT-10",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Signal lost 6 min"
+    ],
+    "signals": [
+     {
+      "key": "gps_lost",
+      "points": 3,
+      "label": "Signal lost 6 min"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 3
+    },
+    "zone": {
+     "id": "puri:waterline",
+     "name": "Golden Beach waterline",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-11",
+   "type": "field",
+   "site": "puri",
+   "loc": "Swargadwar promenade",
+   "lat": 19.8005,
+   "lon": 85.8205,
+   "date": "2025-10-17",
+   "time": "18:06",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 5,
+    "temp": 27,
+    "code": 0,
+    "sunset": "17:21",
+    "sky": "Clear",
+    "wave": 0.96,
+    "wave_max": 1,
+    "tide": 1.21
+   },
+   "expected": "SAFE",
+   "user": "Nikhil Iyer"
+  },
+  "result": {
+   "id": "FT-11",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 1,
+    "level": "SAFE",
+    "reasons": [
+     "After sunset"
+    ],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "puri:swargadwar",
+     "name": "Swargadwar promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-12",
+   "type": "field",
+   "site": "puri",
+   "loc": "Golden Beach – dry sand",
+   "lat": 19.7955,
+   "lon": 85.8295,
+   "date": "2025-11-26",
+   "time": "10:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 36,
+    "temp": 25.6,
+    "code": 3,
+    "sunset": "17:05",
+    "sky": "Overcast",
+    "wave": 0.5,
+    "wave_max": 0.58,
+    "tide": 0.98
+   },
+   "expected": "SAFE",
+   "user": "Tanvi Kulkarni"
+  },
+  "result": {
+   "id": "FT-12",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [],
+    "components": {
+     "base": 0,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 0
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-13",
+   "type": "field",
+   "site": "shillong",
+   "loc": "Laitlum Canyons viewpoint",
+   "lat": 25.464,
+   "lon": 91.97,
+   "date": "2025-11-14",
+   "time": "16:50",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.1,
+    "gust": 12.2,
+    "temp": 14.3,
+    "code": 0,
+    "sunset": "16:34",
+    "sky": "Clear"
+   },
+   "expected": "CRITICAL",
+   "user": "Ritwik Choudhury"
+  },
+  "result": {
+   "id": "FT-13",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 10,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Check-in missed",
+     "Still 20 min"
+    ],
+    "signals": [
+     {
+      "key": "checkin_missed",
+      "points": 5,
+      "label": "Check-in missed"
+     },
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 20 min"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 7
+    },
+    "zone": {
+     "id": "shillong:laitlum",
+     "name": "Laitlum cliff trail",
+     "kind": "trail"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-14",
+   "type": "field",
+   "site": "shillong",
+   "loc": "Elephant Falls – lower viewing deck",
+   "lat": 25.538,
+   "lon": 91.8224,
+   "date": "2026-04-07",
+   "time": "17:56",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 6.2,
+    "gust": 31.7,
+    "temp": 15.4,
+    "code": 3,
+    "sunset": "17:41",
+    "sky": "Overcast"
+   },
+   "expected": "WARNING",
+   "user": "Leah Syiem"
+  },
+  "result": {
+   "id": "FT-14",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 4,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "shillong:elephant",
+     "name": "Elephant Falls edge",
+     "kind": "cliff"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wet & slippery",
+    "wet & slippery",
+    "wet & slippery"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-15",
+   "type": "field",
+   "site": "shillong",
+   "loc": "Police Bazaar",
+   "lat": 25.574,
+   "lon": 91.885,
+   "date": "2025-12-09",
+   "time": "19:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 6.5,
+    "temp": 10.2,
+    "code": 1,
+    "sunset": "16:32",
+    "sky": "Mainly clear"
+   },
+   "expected": "SAFE",
+   "user": "Aditya Pillai"
+  },
+  "result": {
+   "id": "FT-15",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [
+     "After sunset"
+    ],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 1,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "shillong:bazaar",
+     "name": "Police Bazaar",
+     "kind": "market"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-16",
+   "type": "field",
+   "site": "shillong",
+   "loc": "Ward's Lake path",
+   "lat": 25.576,
+   "lon": 91.888,
+   "date": "2025-12-30",
+   "time": "12:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 21.6,
+    "temp": 16.2,
+    "code": 0,
+    "sunset": "16:41",
+    "sky": "Clear"
+   },
+   "expected": "SAFE",
+   "user": "Neha Sahoo"
+  },
+  "result": {
+   "id": "FT-16",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 1,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "shillong:wards",
+     "name": "Ward’s Lake path",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "FT-17",
+   "type": "field",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Beach – high-tide zone",
+   "lat": 19.0975,
+   "lon": 72.8255,
+   "date": "2025-10-15",
+   "time": "23:20",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 1.5,
+    "gust": 7.2,
+    "temp": 27.9,
+    "code": 2,
+    "sunset": "18:15",
+    "sky": "Partly cloudy",
+    "wave": 0.44,
+    "wave_max": 0.44,
+    "tide": -0.26
+   },
+   "expected": "WARNING",
+   "user": "Ibrahim Qureshi"
+  },
+  "result": {
+   "id": "FT-17",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "Late night",
+     "Isolated"
+    ],
+    "signals": [
+     {
+      "key": "crowd_sparse",
+      "points": 1,
+      "label": "Isolated"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 1
+    },
+    "zone": {
+     "id": "mumbai:tide",
+     "name": "Juhu high-tide zone",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-18",
+   "type": "field",
+   "site": "mumbai_juhu",
+   "loc": "Marine Drive – parapet edge zone",
+   "lat": 18.944,
+   "lon": 72.823,
+   "date": "2026-06-29",
+   "time": "17:45",
+   "conditions": {
+    "hour_precip": 1.3,
+    "day_precip": 26.4,
+    "gust": 32,
+    "temp": 27,
+    "code": 61,
+    "sunset": "19:20",
+    "sky": "Light rain",
+    "wave": 1.68,
+    "wave_max": 1.92,
+    "tide": -0.15
+   },
+   "expected": "ADVISORY",
+   "user": "Priyanka Bora"
+  },
+  "result": {
+   "id": "FT-18",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 4,
+    "level": "ADVISORY",
+    "reasons": [
+     "Rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 0,
+     "weather": 1,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "mumbai:parapet",
+     "name": "Marine Drive parapet edge",
+     "kind": "rocks"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wet & slippery",
+    "wet & slippery"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-19",
+   "type": "field",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Beach – central stretch",
+   "lat": 19.099,
+   "lon": 72.8265,
+   "date": "2025-11-07",
+   "time": "18:22",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 26.3,
+    "temp": 27.4,
+    "code": 0,
+    "sunset": "18:02",
+    "sky": "Clear",
+    "wave": 0.5,
+    "wave_max": 0.54,
+    "tide": -2.2
+   },
+   "expected": "SAFE",
+   "user": "Dev Malhotra"
+  },
+  "result": {
+   "id": "FT-19",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 1,
+    "level": "SAFE",
+    "reasons": [
+     "After sunset"
+    ],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "mumbai:juhu",
+     "name": "Juhu Beach central",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "FT-20",
+   "type": "field",
+   "site": "mumbai_juhu",
+   "loc": "Bandstand promenade, Bandra",
+   "lat": 19.045,
+   "lon": 72.819,
+   "date": "2026-01-25",
+   "time": "11:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 18.7,
+    "temp": 27.7,
+    "code": 0,
+    "sunset": "18:27",
+    "sky": "Clear",
+    "wave": 0.52,
+    "wave_max": 0.86,
+    "tide": -0.73
+   },
+   "expected": "SAFE",
+   "user": "Anjali Varghese"
+  },
+  "result": {
+   "id": "FT-20",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 1,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "mumbai:bandstand",
+     "name": "Bandstand promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-01",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Back gate road",
+   "lat": 24.7552,
+   "lon": 92.7978,
+   "date": "2026-07-13",
+   "time": "23:10",
+   "conditions": {
+    "hour_precip": 2.1,
+    "day_precip": 7,
+    "gust": 19.1,
+    "temp": 27.9,
+    "code": 61,
+    "sunset": "18:11",
+    "sky": "Light rain"
+   },
+   "injected": false,
+   "category": "Abduction / speed anomaly",
+   "scenario": "Walking pace jumps to 45 km/h off any itinerary, heading away from campus",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-01",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 11,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "Rain",
+     "Walking → 55 km/h off itinerary",
+     "Outside safe boundary, no itinerary"
+    ],
+    "signals": [
+     {
+      "key": "speed_anomaly",
+      "points": 6,
+      "label": "Walking → 55 km/h off itinerary"
+     },
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 2,
+     "weather": 1,
+     "behaviour": 7
+    },
+    "zone": {
+     "id": "nit_silchar:campus",
+     "name": "Campus safe boundary",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-02",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Campus pond",
+   "lat": 24.759,
+   "lon": 92.7905,
+   "date": "2026-06-02",
+   "time": "21:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 4.1,
+    "gust": 7.9,
+    "temp": 27.8,
+    "code": 3,
+    "sunset": "18:04",
+    "sky": "Overcast"
+   },
+   "injected": false,
+   "category": "Inactivity near water",
+   "scenario": "Stationary 25 min at pond edge, no answer to voice check",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-02",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 10,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Still 25 min",
+     "Check-call unanswered",
+     "Isolated"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 3,
+      "label": "Still 25 min"
+     },
+     {
+      "key": "voice_unanswered",
+      "points": 3,
+      "label": "Check-call unanswered"
+     },
+     {
+      "key": "crowd_sparse",
+      "points": 1,
+      "label": "Isolated"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 7
+    },
+    "zone": {
+     "id": "nit_silchar:pond",
+     "name": "Campus pond edge",
+     "kind": "water_edge"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "continue"
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-03",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Hostel zone",
+   "lat": 24.7565,
+   "lon": 92.794,
+   "date": "2025-12-28",
+   "time": "01:20",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 4,
+    "temp": 14.7,
+    "code": 0,
+    "sunset": "16:38",
+    "sky": "Clear"
+   },
+   "injected": false,
+   "category": "Night curfew",
+   "scenario": "Leaves hostel geofence at 01:20, heads to perimeter",
+   "expected": "ADVISORY"
+  },
+  "result": {
+   "id": "ST-03",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 4,
+    "level": "ADVISORY",
+    "reasons": [
+     "Late night",
+     "Outside safe boundary, no itinerary"
+    ],
+    "signals": [
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 1
+    },
+    "zone": {
+     "id": "nit_silchar:hostel",
+     "name": "Hostel zone (night curfew)",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-04",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Silchar–Hailakandi road",
+   "lat": 24.75,
+   "lon": 92.805,
+   "date": "2026-07-19",
+   "time": "20:00",
+   "conditions": {
+    "hour_precip": 12,
+    "day_precip": 45,
+    "gust": 12.2,
+    "temp": 25.8,
+    "code": 53,
+    "sunset": "18:09",
+    "sky": "Drizzle"
+   },
+   "injected": true,
+   "category": "Flood-prone route",
+   "scenario": "Route crosses waterlogged low-lying stretch on heavy-rain day",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-04",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Heavy rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 2,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "nit_silchar:flood",
+     "name": "Low-lying stretch, Silchar–Hailakandi road",
+     "kind": "flood_route"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "heavy rain – route hazard active"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-05",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Academic block",
+   "lat": 24.7577,
+   "lon": 92.7923,
+   "date": "2026-04-24",
+   "time": "14:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 18,
+    "temp": 33.3,
+    "code": 0,
+    "sunset": "17:45",
+    "sky": "Clear"
+   },
+   "injected": false,
+   "category": "GPS spoof",
+   "scenario": "Impossible 12 km jump in 3 s, then back",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-05",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 2,
+    "level": "SAFE",
+    "reasons": [
+     "Outside safe boundary, no itinerary"
+    ],
+    "signals": [
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 1
+    },
+    "zone": {
+     "id": "nit_silchar:hostel",
+     "name": "Hostel zone (night curfew)",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 1,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-06",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Main gate",
+   "lat": 24.76,
+   "lon": 92.79,
+   "date": "2026-01-27",
+   "time": "10:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 14.8,
+    "temp": 23.9,
+    "code": 0,
+    "sunset": "17:00",
+    "sky": "Clear"
+   },
+   "injected": false,
+   "category": "Duplicate / out-of-order pings",
+   "scenario": "Same ping x5 and timestamps out of order",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-06",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 2,
+    "level": "SAFE",
+    "reasons": [
+     "Outside safe boundary, no itinerary"
+    ],
+    "signals": [
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 1
+    },
+    "zone": {
+     "id": "nit_silchar:hostel",
+     "name": "Hostel zone (night curfew)",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 5
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-07",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Campus perimeter",
+   "lat": 24.7545,
+   "lon": 92.799,
+   "date": "2026-04-11",
+   "time": "22:15",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.2,
+    "gust": 9.7,
+    "temp": 22.4,
+    "code": 2,
+    "sunset": "17:39",
+    "sky": "Partly cloudy"
+   },
+   "injected": false,
+   "category": "Manual SOS",
+   "scenario": "User presses SOS",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-07",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 14,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "SOS pressed",
+     "Outside safe boundary, no itinerary"
+    ],
+    "signals": [
+     {
+      "key": "sos",
+      "points": 10,
+      "label": "SOS pressed"
+     },
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 11
+    },
+    "zone": {
+     "id": "nit_silchar:campus",
+     "name": "Campus safe boundary",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-08",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Campus pond",
+   "lat": 24.759,
+   "lon": 92.7905,
+   "date": "2026-06-28",
+   "time": "20:40",
+   "conditions": {
+    "hour_precip": 2,
+    "day_precip": 21.7,
+    "gust": 17.6,
+    "temp": 26.3,
+    "code": 61,
+    "sunset": "18:11",
+    "sky": "Light rain"
+   },
+   "injected": false,
+   "category": "False-positive suppression",
+   "scenario": "Stationary 18 min at pond, answers voice check 'I'm fine'",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-08",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Rain",
+     "Still 18 min"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 18 min"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "nit_silchar:pond",
+     "name": "Campus pond edge",
+     "kind": "water_edge"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "stop"
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-09",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Back gate road",
+   "lat": 24.7552,
+   "lon": 92.7978,
+   "date": "2026-04-09",
+   "time": "19:00",
+   "conditions": {
+    "hour_precip": 2,
+    "day_precip": 23.6,
+    "gust": 26.3,
+    "temp": 19.6,
+    "code": 61,
+    "sunset": "17:38",
+    "sky": "Light rain"
+   },
+   "injected": false,
+   "category": "Low battery in risk zone",
+   "scenario": "Battery drops to 8% outside boundary after dark",
+   "expected": "WARNING",
+   "designed": "ADVISORY",
+   "revision": "Designed ADVISORY. Rain on the replay date adds +1 weather."
+  },
+  "result": {
+   "id": "ST-09",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Rain",
+     "Outside safe boundary, no itinerary",
+     "Battery 8%"
+    ],
+    "signals": [
+     {
+      "key": "off_boundary",
+      "points": 1,
+      "label": "Outside safe boundary, no itinerary"
+     },
+     {
+      "key": "low_battery",
+      "points": 1,
+      "label": "Battery 8%"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "nit_silchar:campus",
+     "name": "Campus safe boundary",
+     "kind": "boundary"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-10",
+   "type": "simulated",
+   "site": "nit_silchar",
+   "loc": "Hostel → library",
+   "lat": 24.757,
+   "lon": 92.793,
+   "date": "2026-04-14",
+   "time": "18:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 13.8,
+    "gust": 15.5,
+    "temp": 25.9,
+    "code": 3,
+    "sunset": "17:40",
+    "sky": "Overcast"
+   },
+   "injected": false,
+   "category": "Normal movement",
+   "scenario": "Evening walk on paths",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-10",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 1,
+    "level": "SAFE",
+    "reasons": [
+     "After sunset",
+     "Rain"
+    ],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 1,
+     "weather": 1,
+     "behaviour": -1
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-11",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Lighthouse Beach",
+   "lat": 8.3832,
+   "lon": 76.9786,
+   "date": "2026-07-11",
+   "time": "20:10",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 1,
+    "gust": 36.7,
+    "temp": 27.2,
+    "code": 3,
+    "sunset": "18:44",
+    "sky": "Overcast",
+    "wave": 1.92,
+    "wave_max": 2.04,
+    "tide": 0.23
+   },
+   "injected": false,
+   "category": "Drift to water + GPS loss",
+   "scenario": "Moves toward waterline, last fix in surf zone, then 8 min silence",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-11",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 8,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Rough sea",
+     "Signal lost 8 min"
+    ],
+    "signals": [
+     {
+      "key": "gps_lost",
+      "points": 3,
+      "label": "Signal lost 8 min"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 1,
+     "behaviour": 3
+    },
+    "zone": {
+     "id": "kovalam:noswim",
+     "name": "Lighthouse Beach no-swim buffer",
+     "kind": "no_swim"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wave 1.9 m – push inland",
+    "after sunset – visibility",
+    "wave 1.9 m – push inland",
+    "after sunset – visibility",
+    "wave 1.9 m – push inland",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-12",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Lighthouse rocks",
+   "lat": 8.3822,
+   "lon": 76.98,
+   "date": "2026-01-05",
+   "time": "19:45",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 11.5,
+    "temp": 25.8,
+    "code": 0,
+    "sunset": "18:16",
+    "sky": "Clear",
+    "wave": 0.66,
+    "wave_max": 0.72,
+    "tide": 0.17
+   },
+   "injected": false,
+   "category": "Inactivity near water",
+   "scenario": "Stationary 20 min on rocks after dark",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-12",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 10,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Still 25 min",
+     "Check-call unanswered",
+     "Isolated"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 3,
+      "label": "Still 25 min"
+     },
+     {
+      "key": "voice_unanswered",
+      "points": 3,
+      "label": "Check-call unanswered"
+     },
+     {
+      "key": "crowd_sparse",
+      "points": 1,
+      "label": "Isolated"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 7
+    },
+    "zone": {
+     "id": "kovalam:rocks",
+     "name": "Lighthouse rocks",
+     "kind": "rocks"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "continue"
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-13",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Kovalam bypass road",
+   "lat": 8.401,
+   "lon": 76.985,
+   "date": "2025-10-26",
+   "time": "22:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.4,
+    "gust": 16.6,
+    "temp": 26.3,
+    "code": 3,
+    "sunset": "18:01",
+    "sky": "Overcast",
+    "wave": 1.3,
+    "wave_max": 1.68,
+    "tide": 0.25
+   },
+   "injected": false,
+   "category": "Abduction / speed anomaly",
+   "scenario": "Beach walk → 60 km/h on bypass, off itinerary",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-13",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 8,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "Walking → 55 km/h off itinerary"
+    ],
+    "signals": [
+     {
+      "key": "speed_anomaly",
+      "points": 6,
+      "label": "Walking → 55 km/h off itinerary"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 6
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-14",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Samudra Beach",
+   "lat": 8.4,
+   "lon": 76.972,
+   "date": "2026-04-11",
+   "time": "17:00",
+   "conditions": {
+    "hour_precip": 1.1,
+    "day_precip": 3.2,
+    "gust": 33.8,
+    "temp": 29.5,
+    "code": 55,
+    "sunset": "18:31",
+    "sky": "Heavy drizzle",
+    "wave": 2.6,
+    "wave_max": 2.6,
+    "tide": 0.69
+   },
+   "injected": true,
+   "category": "Dynamic zone activation",
+   "scenario": "User already inside when high-wave alert flips zone to no-entry",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-14",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "Rain",
+     "High waves",
+     "Official alert"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 0,
+     "weather": 3,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "kovalam:samudra",
+     "name": "Samudra Beach no-swim",
+     "kind": "no_swim"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wave 2.6 m – push inland",
+    "wave 2.6 m – push inland",
+    "wave 2.6 m – push inland"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-15",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Hawa Beach",
+   "lat": 8.387,
+   "lon": 76.975,
+   "date": "2025-11-30",
+   "time": "18:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 20.5,
+    "temp": 26.4,
+    "code": 3,
+    "sunset": "18:00",
+    "sky": "Overcast",
+    "wave": 0.92,
+    "wave_max": 1.1,
+    "tide": 0.47
+   },
+   "injected": false,
+   "category": "Group separation",
+   "scenario": "1 of 4 group members drifts 400 m from group toward rocks",
+   "expected": "ADVISORY"
+  },
+  "result": {
+   "id": "ST-15",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 4,
+    "level": "ADVISORY",
+    "reasons": [
+     "After sunset",
+     "Separated from group"
+    ],
+    "signals": [
+     {
+      "key": "separated",
+      "points": 2,
+      "label": "Separated from group"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "kovalam:hawa",
+     "name": "Hawa Beach promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-16",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Lighthouse Beach",
+   "lat": 8.3832,
+   "lon": 76.9786,
+   "date": "2026-01-17",
+   "time": "21:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.1,
+    "gust": 14,
+    "temp": 24.9,
+    "code": 0,
+    "sunset": "18:22",
+    "sky": "Clear",
+    "wave": 0.8,
+    "wave_max": 0.84,
+    "tide": 0.71
+   },
+   "injected": false,
+   "category": "Missed check-in",
+   "scenario": "Check-in deadline 20:30 missed, phone offline",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-16",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 14,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Check-in missed",
+     "Signal lost 6 min",
+     "Still 15 min"
+    ],
+    "signals": [
+     {
+      "key": "checkin_missed",
+      "points": 5,
+      "label": "Check-in missed"
+     },
+     {
+      "key": "gps_lost",
+      "points": 3,
+      "label": "Signal lost 6 min"
+     },
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 15 min"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 10
+    },
+    "zone": {
+     "id": "kovalam:noswim",
+     "name": "Lighthouse Beach no-swim buffer",
+     "kind": "no_swim"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-17",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Hawa Beach",
+   "lat": 8.387,
+   "lon": 76.975,
+   "date": "2026-06-19",
+   "time": "12:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.5,
+    "gust": 38.5,
+    "temp": 30.9,
+    "code": 2,
+    "sunset": "18:41",
+    "sky": "Partly cloudy",
+    "wave": 1.14,
+    "wave_max": 1.26,
+    "tide": 0.58
+   },
+   "injected": false,
+   "category": "Normal movement",
+   "scenario": "Daytime promenade walk, calm sea",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-17",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "kovalam:hawa",
+     "name": "Hawa Beach promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-18",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Lighthouse Beach",
+   "lat": 8.3832,
+   "lon": 76.9786,
+   "date": "2025-11-20",
+   "time": "19:10",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 2.3,
+    "gust": 13,
+    "temp": 26.1,
+    "code": 3,
+    "sunset": "17:59",
+    "sky": "Overcast",
+    "wave": 0.66,
+    "wave_max": 0.72,
+    "tide": 0.24
+   },
+   "injected": false,
+   "category": "False-positive suppression",
+   "scenario": "Enters no-swim buffer, answers voice check 'okay', leaves",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-18",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Still 18 min"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 18 min"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "kovalam:noswim",
+     "name": "Lighthouse Beach no-swim buffer",
+     "kind": "no_swim"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "stop"
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-19",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Vizhinjam road",
+   "lat": 8.38,
+   "lon": 76.99,
+   "date": "2026-01-08",
+   "time": "16:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 27.4,
+    "temp": 28.8,
+    "code": 3,
+    "sunset": "18:18",
+    "sky": "Overcast",
+    "wave": 0.58,
+    "wave_max": 0.7,
+    "tide": 0.74
+   },
+   "injected": false,
+   "category": "Network flapping",
+   "scenario": "Pings buffered offline 10 min, uploaded late in a burst",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-19",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [],
+    "components": {
+     "base": 0,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 0
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-20",
+   "type": "simulated",
+   "site": "kovalam",
+   "loc": "Samudra Beach",
+   "lat": 8.4,
+   "lon": 76.972,
+   "date": "2026-04-29",
+   "time": "06:15",
+   "conditions": {
+    "hour_precip": 0.7,
+    "day_precip": 14.5,
+    "gust": 10.1,
+    "temp": 25.2,
+    "code": 53,
+    "sunset": "18:31",
+    "sky": "Drizzle",
+    "wave": 0.98,
+    "wave_max": 1.02,
+    "tide": 0.3
+   },
+   "injected": false,
+   "category": "Early-morning swim zone",
+   "scenario": "Enters no-swim buffer before lifeguard hours",
+   "expected": "ADVISORY"
+  },
+  "result": {
+   "id": "ST-20",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 4,
+    "level": "ADVISORY",
+    "reasons": [
+     "Rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 0,
+     "weather": 1,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "kovalam:samudra",
+     "name": "Samudra Beach no-swim",
+     "kind": "no_swim"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wet & slippery"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-21",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Golden Beach",
+   "lat": 19.7965,
+   "lon": 85.8285,
+   "date": "2026-05-24",
+   "time": "20:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 33.5,
+    "temp": 30.2,
+    "code": 1,
+    "sunset": "18:18",
+    "sky": "Mainly clear",
+    "wave": 2.6,
+    "wave_max": 2.6,
+    "tide": 0.21
+   },
+   "injected": true,
+   "category": "Drift to water + GPS loss",
+   "scenario": "Moves into surf zone, signal lost 10 min",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-21",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 9,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "High waves",
+     "Signal lost 8 min"
+    ],
+    "signals": [
+     {
+      "key": "gps_lost",
+      "points": 3,
+      "label": "Signal lost 8 min"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 2,
+     "behaviour": 3
+    },
+    "zone": {
+     "id": "puri:highwave",
+     "name": "Golden Beach waterline (high-wave)",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wave 2.6 m – push inland",
+    "after sunset – visibility",
+    "wave 2.6 m – push inland",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-22",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Chakratirtha Beach",
+   "lat": 19.801,
+   "lon": 85.841,
+   "date": "2026-01-10",
+   "time": "21:45",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 7.6,
+    "temp": 18.8,
+    "code": 3,
+    "sunset": "17:24",
+    "sky": "Overcast",
+    "wave": 0.52,
+    "wave_max": 0.54,
+    "tide": 0.56
+   },
+   "injected": false,
+   "category": "Inactivity near water",
+   "scenario": "Stationary 30 min on isolated stretch after dark",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-22",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 11,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Still 25 min",
+     "Check-call unanswered",
+     "Isolated"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 3,
+      "label": "Still 25 min"
+     },
+     {
+      "key": "voice_unanswered",
+      "points": 3,
+      "label": "Check-call unanswered"
+     },
+     {
+      "key": "crowd_sparse",
+      "points": 1,
+      "label": "Isolated"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 7
+    },
+    "zone": {
+     "id": "puri:chakra",
+     "name": "Chakratirtha isolated stretch",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "continue"
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-23",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Puri–Konark Marine Drive",
+   "lat": 19.82,
+   "lon": 85.88,
+   "date": "2025-12-02",
+   "time": "23:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 11.2,
+    "temp": 21.1,
+    "code": 0,
+    "sunset": "17:06",
+    "sky": "Clear",
+    "wave": 0.64,
+    "wave_max": 0.76,
+    "tide": 0.21
+   },
+   "injected": false,
+   "category": "Abduction / speed anomaly",
+   "scenario": "Walking → 70 km/h on Marine Drive, off itinerary",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-23",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 8,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "Walking → 55 km/h off itinerary"
+    ],
+    "signals": [
+     {
+      "key": "speed_anomaly",
+      "points": 6,
+      "label": "Walking → 55 km/h off itinerary"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 6
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-24",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Swargadwar",
+   "lat": 19.8005,
+   "lon": 85.8205,
+   "date": "2026-03-31",
+   "time": "19:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 1.8,
+    "gust": 21.2,
+    "temp": 27.2,
+    "code": 0,
+    "sunset": "18:00",
+    "sky": "Clear",
+    "wave": 0.78,
+    "wave_max": 1.26,
+    "tide": 1.23
+   },
+   "injected": false,
+   "category": "Crowd surge",
+   "scenario": "40 simulated users accelerate outward together",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-24",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Crowd surge nearby"
+    ],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     },
+     {
+      "key": "crowd_surge",
+      "points": 4,
+      "label": "Crowd surge nearby"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 3
+    },
+    "zone": {
+     "id": "puri:swargadwar",
+     "name": "Swargadwar promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "surge": true
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-25",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Golden Beach",
+   "lat": 19.796,
+   "lon": 85.829,
+   "date": "2026-04-22",
+   "time": "17:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 29.2,
+    "temp": 29.3,
+    "code": 2,
+    "sunset": "18:06",
+    "sky": "Partly cloudy",
+    "wave": 2.6,
+    "wave_max": 2.6,
+    "tide": -0.02
+   },
+   "injected": true,
+   "category": "Dynamic zone activation",
+   "scenario": "High-wave alert activates zone while user inside",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-25",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "High waves",
+     "Official alert"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 0,
+     "weather": 3,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "puri:highwave",
+     "name": "Golden Beach waterline (high-wave)",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wave 2.6 m – push inland",
+    "wave 2.6 m – push inland"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-26",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Golden Beach",
+   "lat": 19.7955,
+   "lon": 85.8295,
+   "date": "2026-01-15",
+   "time": "10:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 24.8,
+    "temp": 23.5,
+    "code": 0,
+    "sunset": "17:27",
+    "sky": "Clear",
+    "wave": 0.42,
+    "wave_max": 0.44,
+    "tide": 0.13
+   },
+   "injected": false,
+   "category": "Normal movement",
+   "scenario": "Daytime dry-sand walk, calm sea",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-26",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 0,
+     "weather": 0,
+     "behaviour": -1
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-27",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Chakratirtha Beach",
+   "lat": 19.801,
+   "lon": 85.841,
+   "date": "2026-02-02",
+   "time": "20:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 16.9,
+    "temp": 21.7,
+    "code": 0,
+    "sunset": "17:38",
+    "sky": "Clear",
+    "wave": 0.66,
+    "wave_max": 0.78,
+    "tide": 1.55
+   },
+   "injected": false,
+   "category": "Missed check-in",
+   "scenario": "Deadline missed by 25 min",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-27",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 14,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Check-in missed",
+     "Signal lost 6 min",
+     "Still 15 min"
+    ],
+    "signals": [
+     {
+      "key": "checkin_missed",
+      "points": 5,
+      "label": "Check-in missed"
+     },
+     {
+      "key": "gps_lost",
+      "points": 3,
+      "label": "Signal lost 6 min"
+     },
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 15 min"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 10
+    },
+    "zone": {
+     "id": "puri:chakra",
+     "name": "Chakratirtha isolated stretch",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-28",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Golden Beach",
+   "lat": 19.7965,
+   "lon": 85.8285,
+   "date": "2025-11-29",
+   "time": "19:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 15.1,
+    "temp": 23.6,
+    "code": 0,
+    "sunset": "17:05",
+    "sky": "Clear",
+    "wave": 0.72,
+    "wave_max": 0.72,
+    "tide": 0.57
+   },
+   "injected": false,
+   "category": "False-positive suppression",
+   "scenario": "Inside waterline zone, voice check answered 'fine'",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-28",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Still 18 min"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 18 min"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "puri:waterline",
+     "name": "Golden Beach waterline",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "stop"
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-29",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Grand Road",
+   "lat": 19.805,
+   "lon": 85.818,
+   "date": "2026-01-25",
+   "time": "18:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 15.1,
+    "temp": 22.9,
+    "code": 0,
+    "sunset": "17:34",
+    "sky": "Clear",
+    "wave": 0.58,
+    "wave_max": 0.72,
+    "tide": 0.08
+   },
+   "injected": false,
+   "category": "Group separation",
+   "scenario": "Child profile separates 300 m from guardian in crowd",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-29",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 6,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Child separated from guardian"
+    ],
+    "signals": [
+     {
+      "key": "separated",
+      "points": 4,
+      "label": "Child separated from guardian"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 4
+    },
+    "zone": {
+     "id": "puri:grandroad",
+     "name": "Grand Road (crowd)",
+     "kind": "market"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-30",
+   "type": "simulated",
+   "site": "puri",
+   "loc": "Swargadwar",
+   "lat": 19.8005,
+   "lon": 85.8205,
+   "date": "2026-06-24",
+   "time": "21:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.7,
+    "gust": 25.9,
+    "temp": 29.7,
+    "code": 3,
+    "sunset": "18:28",
+    "sky": "Overcast",
+    "wave": 1.2,
+    "wave_max": 1.38,
+    "tide": 0.21
+   },
+   "injected": false,
+   "category": "Manual SOS",
+   "scenario": "User presses SOS",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-30",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 12,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "SOS pressed"
+    ],
+    "signals": [
+     {
+      "key": "sos",
+      "points": 10,
+      "label": "SOS pressed"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 10
+    },
+    "zone": {
+     "id": "puri:swargadwar",
+     "name": "Swargadwar promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-31",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Laitlum Canyons",
+   "lat": 25.464,
+   "lon": 91.97,
+   "date": "2026-07-28",
+   "time": "17:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 2.8,
+    "gust": 16.6,
+    "temp": 22.7,
+    "code": 2,
+    "sunset": "18:10",
+    "sky": "Partly cloudy"
+   },
+   "injected": false,
+   "category": "Inactivity on cliff trail",
+   "scenario": "Stationary 25 min off trail near edge",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-31",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 9,
+    "level": "CRITICAL",
+    "reasons": [
+     "Still 25 min",
+     "Check-call unanswered",
+     "Isolated"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 3,
+      "label": "Still 25 min"
+     },
+     {
+      "key": "voice_unanswered",
+      "points": 3,
+      "label": "Check-call unanswered"
+     },
+     {
+      "key": "crowd_sparse",
+      "points": 1,
+      "label": "Isolated"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 7
+    },
+    "zone": {
+     "id": "shillong:laitlum",
+     "name": "Laitlum cliff trail",
+     "kind": "trail"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "continue"
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-32",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Laitlum Canyons",
+   "lat": 25.464,
+   "lon": 91.97,
+   "date": "2026-05-17",
+   "time": "16:45",
+   "conditions": {
+    "hour_precip": 0.1,
+    "day_precip": 10.2,
+    "gust": 31.3,
+    "temp": 21.6,
+    "code": 51,
+    "sunset": "18:01",
+    "sky": "Light drizzle"
+   },
+   "injected": false,
+   "category": "Missed check-in",
+   "scenario": "Deadline 16:30 missed, no signal",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-32",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 14,
+    "level": "CRITICAL",
+    "reasons": [
+     "Rain",
+     "Check-in missed",
+     "Signal lost 6 min",
+     "Still 15 min"
+    ],
+    "signals": [
+     {
+      "key": "checkin_missed",
+      "points": 5,
+      "label": "Check-in missed"
+     },
+     {
+      "key": "gps_lost",
+      "points": 3,
+      "label": "Signal lost 6 min"
+     },
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 15 min"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 0,
+     "weather": 1,
+     "behaviour": 10
+    },
+    "zone": {
+     "id": "shillong:laitlum",
+     "name": "Laitlum cliff trail",
+     "kind": "trail"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wet & slippery",
+    "wet & slippery",
+    "wet & slippery"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-33",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Shillong–Sohra road",
+   "lat": 25.48,
+   "lon": 91.85,
+   "date": "2026-07-23",
+   "time": "15:00",
+   "conditions": {
+    "hour_precip": 12,
+    "day_precip": 45,
+    "gust": 24.8,
+    "temp": 23.5,
+    "code": 3,
+    "sunset": "18:12",
+    "sky": "Overcast"
+   },
+   "injected": true,
+   "category": "Landslide-prone route",
+   "scenario": "Route through landslide-prone stretch on heavy-rain day",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-33",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "Heavy rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 0,
+     "weather": 2,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "shillong:sohra",
+     "name": "Shillong–Sohra landslide stretch",
+     "kind": "landslide_road"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wet & slippery",
+    "wet & slippery",
+    "wet & slippery",
+    "heavy rain – route hazard active"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-34",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Elephant Falls",
+   "lat": 25.538,
+   "lon": 91.8224,
+   "date": "2026-06-30",
+   "time": "18:20",
+   "conditions": {
+    "hour_precip": 0.1,
+    "day_precip": 3.4,
+    "gust": 9.7,
+    "temp": 20.5,
+    "code": 51,
+    "sunset": "18:17",
+    "sky": "Light drizzle"
+   },
+   "injected": false,
+   "category": "After-hours zone",
+   "scenario": "Enters falls area after closing",
+   "expected": "ADVISORY"
+  },
+  "result": {
+   "id": "ST-34",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 4,
+    "level": "ADVISORY",
+    "reasons": [
+     "After sunset"
+    ],
+    "signals": [],
+    "components": {
+     "base": 3,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "shillong:elephant",
+     "name": "Elephant Falls edge",
+     "kind": "cliff"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-35",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Upper Shillong",
+   "lat": 25.55,
+   "lon": 91.86,
+   "date": "2026-06-28",
+   "time": "22:40",
+   "conditions": {
+    "hour_precip": 0.1,
+    "day_precip": 2.2,
+    "gust": 25.9,
+    "temp": 20.7,
+    "code": 51,
+    "sunset": "18:17",
+    "sky": "Light drizzle"
+   },
+   "injected": false,
+   "category": "Abduction / speed anomaly",
+   "scenario": "Walking → 50 km/h off itinerary at night",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-35",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 8,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "Walking → 55 km/h off itinerary"
+    ],
+    "signals": [
+     {
+      "key": "speed_anomaly",
+      "points": 6,
+      "label": "Walking → 55 km/h off itinerary"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 6
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-36",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Laitlum trail",
+   "lat": 25.465,
+   "lon": 91.968,
+   "date": "2026-05-24",
+   "time": "14:00",
+   "conditions": {
+    "hour_precip": 0.1,
+    "day_precip": 2.5,
+    "gust": 39.6,
+    "temp": 25.3,
+    "code": 51,
+    "sunset": "18:04",
+    "sky": "Light drizzle"
+   },
+   "injected": false,
+   "category": "Lost / looping",
+   "scenario": "User circles same 200 m loop 4 times in 30 min",
+   "expected": "ADVISORY"
+  },
+  "result": {
+   "id": "ST-36",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 4,
+    "level": "ADVISORY",
+    "reasons": [
+     "Walking in circles"
+    ],
+    "signals": [
+     {
+      "key": "looping",
+      "points": 2,
+      "label": "Walking in circles"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "shillong:laitlum",
+     "name": "Laitlum cliff trail",
+     "kind": "trail"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-37",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Police Bazaar",
+   "lat": 25.574,
+   "lon": 91.885,
+   "date": "2026-05-15",
+   "time": "13:00",
+   "conditions": {
+    "hour_precip": 0.1,
+    "day_precip": 2.7,
+    "gust": 21.6,
+    "temp": 22.5,
+    "code": 51,
+    "sunset": "18:00",
+    "sky": "Light drizzle"
+   },
+   "injected": false,
+   "category": "Normal movement",
+   "scenario": "Daytime market walk",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-37",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 0,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "shillong:bazaar",
+     "name": "Police Bazaar",
+     "kind": "market"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-38",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Shillong Peak",
+   "lat": 25.5333,
+   "lon": 91.875,
+   "date": "2026-03-15",
+   "time": "17:00",
+   "conditions": {
+    "hour_precip": 2,
+    "day_precip": 12,
+    "gust": 43.9,
+    "temp": 16.2,
+    "code": 51,
+    "sunset": "17:30",
+    "sky": "Light drizzle"
+   },
+   "injected": true,
+   "category": "Fog / low visibility",
+   "scenario": "Edge zone at dusk in heavy rain",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-38",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "Rain"
+    ],
+    "signals": [],
+    "components": {
+     "base": 4,
+     "night": 0,
+     "weather": 1,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "shillong:peak",
+     "name": "Shillong Peak edge",
+     "kind": "cliff"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wet & slippery",
+    "wet & slippery",
+    "wet & slippery"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-39",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Laitlum Canyons",
+   "lat": 25.464,
+   "lon": 91.97,
+   "date": "2026-07-10",
+   "time": "15:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 2.1,
+    "gust": 31.7,
+    "temp": 23.4,
+    "code": 3,
+    "sunset": "18:16",
+    "sky": "Overcast"
+   },
+   "injected": false,
+   "category": "False-positive suppression",
+   "scenario": "Stationary at viewpoint, voice check answered 'fine'",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-39",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "Still 25 min"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 3,
+      "label": "Still 25 min"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 3
+    },
+    "zone": {
+     "id": "shillong:laitlum",
+     "name": "Laitlum cliff trail",
+     "kind": "trail"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "stop"
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-40",
+   "type": "simulated",
+   "site": "shillong",
+   "loc": "Ward's Lake",
+   "lat": 25.576,
+   "lon": 91.888,
+   "date": "2026-02-20",
+   "time": "11:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0.1,
+    "gust": 19.4,
+    "temp": 20,
+    "code": 1,
+    "sunset": "17:18",
+    "sky": "Mainly clear"
+   },
+   "injected": false,
+   "category": "GPS spoof",
+   "scenario": "Teleport to Guwahati and back in 2 s",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-40",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 1,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "shillong:wards",
+     "name": "Ward’s Lake path",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 1,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-41",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Beach",
+   "lat": 19.0975,
+   "lon": 72.8255,
+   "date": "2026-04-23",
+   "time": "23:40",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 30.6,
+    "temp": 30.1,
+    "code": 0,
+    "sunset": "18:58",
+    "sky": "Clear",
+    "wave": 0.64,
+    "wave_max": 0.78,
+    "tide": -0.03
+   },
+   "injected": false,
+   "category": "Tide trap",
+   "scenario": "Stationary on sand as tide zone expands around user",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-41",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 8,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "Still 25 min",
+     "Isolated"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 3,
+      "label": "Still 25 min"
+     },
+     {
+      "key": "crowd_sparse",
+      "points": 1,
+      "label": "Isolated"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 4
+    },
+    "zone": {
+     "id": "mumbai:tide",
+     "name": "Juhu high-tide zone",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-42",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Marine Drive tetrapods",
+   "lat": 18.944,
+   "lon": 72.823,
+   "date": "2026-07-06",
+   "time": "18:00",
+   "conditions": {
+    "hour_precip": 3.8,
+    "day_precip": 131.8,
+    "gust": 57.6,
+    "temp": 27.4,
+    "code": 63,
+    "sunset": "19:20",
+    "sky": "Rain",
+    "wave": 3.36,
+    "wave_max": 3.92,
+    "tide": 0.69
+   },
+   "injected": false,
+   "category": "Edge zone + high waves",
+   "scenario": "Moves onto tetrapod zone on high-wave day",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-42",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 9,
+    "level": "CRITICAL",
+    "reasons": [
+     "Heavy rain",
+     "Strong gusts",
+     "High waves"
+    ],
+    "signals": [],
+    "components": {
+     "base": 6,
+     "night": 0,
+     "weather": 3,
+     "behaviour": 0
+    },
+    "zone": {
+     "id": "mumbai:tetrapods",
+     "name": "Marine Drive tetrapods",
+     "kind": "rocks"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "wave 3.4 m – push inland",
+    "wave 3.4 m – push inland",
+    "wet & slippery",
+    "wave 3.4 m – push inland",
+    "wet & slippery",
+    "wave 3.4 m – push inland"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-43",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Tara Road",
+   "lat": 19.1,
+   "lon": 72.828,
+   "date": "2026-03-19",
+   "time": "01:15",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 6.8,
+    "temp": 24.7,
+    "code": 0,
+    "sunset": "18:49",
+    "sky": "Clear",
+    "wave": 0.38,
+    "wave_max": 0.82,
+    "tide": 1.36
+   },
+   "injected": false,
+   "category": "Abduction / speed anomaly",
+   "scenario": "Beach → 55 km/h off itinerary at night",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-43",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 8,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "Walking → 55 km/h off itinerary"
+    ],
+    "signals": [
+     {
+      "key": "speed_anomaly",
+      "points": 6,
+      "label": "Walking → 55 km/h off itinerary"
+     }
+    ],
+    "components": {
+     "base": 0,
+     "night": 2,
+     "weather": 0,
+     "behaviour": 6
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-44",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Versova Beach",
+   "lat": 19.134,
+   "lon": 72.813,
+   "date": "2026-07-16",
+   "time": "22:00",
+   "conditions": {
+    "hour_precip": 0.2,
+    "day_precip": 8.7,
+    "gust": 18,
+    "temp": 27.5,
+    "code": 51,
+    "sunset": "19:19",
+    "sky": "Light drizzle",
+    "wave": 1.66,
+    "wave_max": 1.78,
+    "tide": 0.63
+   },
+   "injected": false,
+   "category": "Inactivity near water",
+   "scenario": "Stationary 20 min at waterline, isolated",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-44",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 13,
+    "level": "CRITICAL",
+    "reasons": [
+     "Late night",
+     "Rain",
+     "Still 25 min",
+     "Check-call unanswered",
+     "Isolated"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 3,
+      "label": "Still 25 min"
+     },
+     {
+      "key": "voice_unanswered",
+      "points": 3,
+      "label": "Check-call unanswered"
+     },
+     {
+      "key": "crowd_sparse",
+      "points": 1,
+      "label": "Isolated"
+     }
+    ],
+    "components": {
+     "base": 3,
+     "night": 2,
+     "weather": 1,
+     "behaviour": 7
+    },
+    "zone": {
+     "id": "mumbai:versova",
+     "name": "Versova waterline",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "continue"
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "wet & slippery",
+    "after sunset – visibility",
+    "wet & slippery",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-45",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Beach",
+   "lat": 19.099,
+   "lon": 72.8265,
+   "date": "2026-03-09",
+   "time": "19:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 38.5,
+    "temp": 31.7,
+    "code": 0,
+    "sunset": "18:46",
+    "sky": "Clear",
+    "wave": 0.66,
+    "wave_max": 0.66,
+    "tide": 0.22
+   },
+   "injected": false,
+   "category": "Crowd surge",
+   "scenario": "Simulated crowd rush on festival evening",
+   "expected": "WARNING"
+  },
+  "result": {
+   "id": "ST-45",
+   "expected": "WARNING",
+   "actual": "WARNING",
+   "pass": true,
+   "evaluation": {
+    "score": 5,
+    "level": "WARNING",
+    "reasons": [
+     "After sunset",
+     "Crowd surge nearby"
+    ],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     },
+     {
+      "key": "crowd_surge",
+      "points": 4,
+      "label": "Crowd surge nearby"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 3
+    },
+    "zone": {
+     "id": "mumbai:juhu",
+     "name": "Juhu Beach central",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "surge": true
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-46",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Beach",
+   "lat": 19.099,
+   "lon": 72.8265,
+   "date": "2026-02-03",
+   "time": "17:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 29.9,
+    "temp": 29,
+    "code": 0,
+    "sunset": "18:32",
+    "sky": "Clear",
+    "wave": 0.38,
+    "wave_max": 0.42,
+    "tide": -1.34
+   },
+   "injected": false,
+   "category": "Normal movement",
+   "scenario": "Evening walk, crowded, calm",
+   "expected": "SAFE"
+  },
+  "result": {
+   "id": "ST-46",
+   "expected": "SAFE",
+   "actual": "SAFE",
+   "pass": true,
+   "evaluation": {
+    "score": 0,
+    "level": "SAFE",
+    "reasons": [],
+    "signals": [
+     {
+      "key": "crowd_dense",
+      "points": -1,
+      "label": "Busy area"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 0,
+     "weather": 0,
+     "behaviour": -1
+    },
+    "zone": {
+     "id": "mumbai:juhu",
+     "name": "Juhu Beach central",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-47",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Bandstand",
+   "lat": 19.045,
+   "lon": 72.819,
+   "date": "2026-05-22",
+   "time": "20:30",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 1.9,
+    "gust": 19.8,
+    "temp": 31,
+    "code": 0,
+    "sunset": "19:08",
+    "sky": "Clear",
+    "wave": 0.82,
+    "wave_max": 0.98,
+    "tide": 0.25
+   },
+   "injected": false,
+   "category": "Missed check-in",
+   "scenario": "Deadline missed by 15 min",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-47",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 7,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Check-in missed"
+    ],
+    "signals": [
+     {
+      "key": "checkin_missed",
+      "points": 5,
+      "label": "Check-in missed"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 5
+    },
+    "zone": {
+     "id": "mumbai:bandstand",
+     "name": "Bandstand promenade",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-48",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Beach",
+   "lat": 19.0975,
+   "lon": 72.8255,
+   "date": "2026-07-28",
+   "time": "21:00",
+   "conditions": {
+    "hour_precip": 0.1,
+    "day_precip": 9.2,
+    "gust": 38.5,
+    "temp": 27.7,
+    "code": 51,
+    "sunset": "19:16",
+    "sky": "Light drizzle",
+    "wave": 2.2,
+    "wave_max": 2.22,
+    "tide": 0.91
+   },
+   "injected": false,
+   "category": "False-positive suppression",
+   "scenario": "Inside tide zone, voice check answered 'okay'",
+   "expected": "CRITICAL",
+   "designed": "WARNING",
+   "revision": "Designed WARNING. Rain + rough sea (wave ≥ 1.8 m) on the date push it to CRITICAL, so the ladder continues even after \"I’m okay\" (CRITICAL policy)."
+  },
+  "result": {
+   "id": "ST-48",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 7,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "Rain",
+     "Rough sea",
+     "Still 18 min"
+    ],
+    "signals": [
+     {
+      "key": "inactive",
+      "points": 2,
+      "label": "Still 18 min"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 1,
+     "weather": 2,
+     "behaviour": 2
+    },
+    "zone": {
+     "id": "mumbai:tide",
+     "name": "Juhu high-tide zone",
+     "kind": "waterline"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0,
+    "voiceOutcome": "continue"
+   },
+   "aiAdjustments": [
+    "wave 2.2 m – push inland",
+    "after sunset – visibility",
+    "wave 2.2 m – push inland",
+    "after sunset – visibility",
+    "wet & slippery",
+    "wave 2.2 m – push inland",
+    "after sunset – visibility",
+    "wet & slippery",
+    "wave 2.2 m – push inland",
+    "after sunset – visibility"
+   ]
+  }
+ },
+ {
+  "case": {
+   "id": "ST-49",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Marine Drive",
+   "lat": 18.944,
+   "lon": 72.823,
+   "date": "2026-05-09",
+   "time": "12:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 36.7,
+    "temp": 36.4,
+    "code": 0,
+    "sunset": "19:03",
+    "sky": "Clear",
+    "wave": 0.76,
+    "wave_max": 0.8,
+    "tide": 0.14
+   },
+   "injected": false,
+   "category": "Low battery in risk zone",
+   "scenario": "Battery 6% near edge zone",
+   "expected": "ADVISORY"
+  },
+  "result": {
+   "id": "ST-49",
+   "expected": "ADVISORY",
+   "actual": "ADVISORY",
+   "pass": true,
+   "evaluation": {
+    "score": 3,
+    "level": "ADVISORY",
+    "reasons": [
+     "Battery 6%"
+    ],
+    "signals": [
+     {
+      "key": "low_battery",
+      "points": 1,
+      "label": "Battery 6%"
+     }
+    ],
+    "components": {
+     "base": 2,
+     "night": 0,
+     "weather": 0,
+     "behaviour": 1
+    },
+    "zone": {
+     "id": "mumbai:parapet",
+     "name": "Marine Drive parapet edge",
+     "kind": "rocks"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": []
+  }
+ },
+ {
+  "case": {
+   "id": "ST-50",
+   "type": "simulated",
+   "site": "mumbai_juhu",
+   "loc": "Juhu Beach",
+   "lat": 19.099,
+   "lon": 72.8265,
+   "date": "2026-03-26",
+   "time": "20:00",
+   "conditions": {
+    "hour_precip": 0,
+    "day_precip": 0,
+    "gust": 33.1,
+    "temp": 31.2,
+    "code": 0,
+    "sunset": "18:51",
+    "sky": "Clear",
+    "wave": 0.66,
+    "wave_max": 0.7,
+    "tide": 1.07
+   },
+   "injected": false,
+   "category": "Manual SOS",
+   "scenario": "User presses SOS",
+   "expected": "CRITICAL"
+  },
+  "result": {
+   "id": "ST-50",
+   "expected": "CRITICAL",
+   "actual": "CRITICAL",
+   "pass": true,
+   "evaluation": {
+    "score": 12,
+    "level": "CRITICAL",
+    "reasons": [
+     "After sunset",
+     "SOS pressed"
+    ],
+    "signals": [
+     {
+      "key": "sos",
+      "points": 10,
+      "label": "SOS pressed"
+     }
+    ],
+    "components": {
+     "base": 1,
+     "night": 1,
+     "weather": 0,
+     "behaviour": 10
+    },
+    "zone": {
+     "id": "mumbai:juhu",
+     "name": "Juhu Beach central",
+     "kind": "promenade"
+    }
+   },
+   "extra": {
+    "spoofed": 0,
+    "duplicates": 0
+   },
+   "aiAdjustments": [
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility",
+    "after sunset – visibility"
+   ]
+  }
+ }
+]
