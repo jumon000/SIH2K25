@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bhraman · Code Map</title>
+<meta name="description" content="Bhraman: a predictive tourist-safety system. Explore the code: every file links to GitHub." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23C7D94F'/><text x='32' y='44' font-size='36' text-anchor='middle' font-family='Georgia' font-weight='700' fill='%23243016'>b</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ── CONFIG: set your repo here, or open the page with ?repo=user/name&branch=main ── */
+  :root {
+    --cream: #F7F2E4; --cream-2: #EFE8D3; --paper: #FFFCF4;
+    --pear: #C7D94F; --pear-soft: #E4EBB2; --pear-deep: #8FA12A;
+    --olive: #243016; --olive-2: #46552C; --muted: #7A7F66; --line: #E2DBC4;
+    --engine: #8FA12A; --api: #4F6B3A; --worker: #B8862F; --web: #5E8C7A; --other: #9A9479;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { scroll-behavior: smooth }
+  body { background: var(--cream); color: var(--olive); font: 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+  a { color: inherit }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--cream) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: 20px; text-decoration: none }
+  .brand i { width: 30px; height: 30px; border-radius: 9px; background: var(--pear); display: grid; place-items: center; font-style: normal; font-size: 18px }
+  .nav { display: flex; gap: 8px }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); transition: transform .15s, box-shadow .15s }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -10px rgba(36,48,22,.4) }
+  .btn.pri { background: var(--olive); color: var(--cream); border-color: var(--olive) }
+
+  /* hero */
+  .hero { padding: 72px 0 40px; position: relative; overflow: hidden }
+  .hero::before { content: ''; position: absolute; right: -140px; top: -120px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, var(--pear-soft), transparent 70%); z-index: -1 }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--olive-2); background: var(--pear-soft); padding: 6px 12px; border-radius: 999px }
+  .eyebrow b { width: 7px; height: 7px; border-radius: 50%; background: var(--pear-deep) }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: clamp(48px, 8vw, 84px); line-height: .95; letter-spacing: -.03em; margin: 18px 0 18px }
+  h1 em { font-style: italic; color: var(--pear-deep) }
+  .intro { max-width: 720px; font-size: 18.5px; color: var(--olive-2) }
+  .intro p + p { margin-top: 10px }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px }
+  .stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 650; letter-spacing: -.02em }
+  .stat span { font-size: 13px; color: var(--muted) }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
+  .chip { font-size: 13px; font-weight: 500; padding: 6px 11px; border-radius: 999px; background: var(--cream-2); border: 1px solid var(--line) }
+
+  /* flow */
+  section { padding: 34px 0; scroll-margin-top: 72px }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 650; font-size: 32px; letter-spacing: -.02em }
+  .sub { color: var(--muted); margin-top: 4px }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px }
+  .step { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 14px }
+  .step small { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted) }
+  .step a { text-decoration: none } .step a:hover small { color: var(--pear-deep) }
+  .arrow { color: var(--pear-deep); font-weight: 700 }
+
+  /* tree */
+  .panel { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(36,48,22,.35) }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--cream-2) }
+  .search { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px }
+  .search input { flex: 1; border: 0; background: transparent; font: 14px Inter, sans-serif; height: 38px; outline: 0; color: var(--olive) }
+  .legend { display: flex; gap: 12px; font-size: 12.5px; color: var(--muted) }
+  .legend span { display: flex; align-items: center; gap: 6px } .legend i { width: 9px; height: 9px; border-radius: 3px }
+  .tools button { font: 600 12.5px Inter, sans-serif; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 7px 10px; cursor: pointer; color: var(--olive) }
+  .tree { font-family: var(--mono); font-size: 13.5px; padding: 10px 6px 16px }
+  .row { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 5px 12px; border-radius: 10px; position: relative }
+  .row:hover { background: var(--cream) }
+  .name { display: flex; align-items: center; gap: 8px; white-space: nowrap }
+  .indent { display: inline-block; width: 18px; height: 26px; margin: -5px 0; border-left: 1px dashed #D6CDB0; margin-left: 7px; flex: none }
+  .tw { width: 16px; text-align: center; color: var(--muted); cursor: pointer; user-select: none; transition: transform .15s }
+  .closed > .row .tw { transform: rotate(-90deg) }
+  .ic { width: 9px; height: 9px; border-radius: 3px; flex: none }
+  .dir > .row .name a, .dir > .row .name { font-weight: 500 }
+  .file a { text-decoration: none; border-bottom: 1px solid transparent }
+  .file a:hover { border-bottom-color: var(--pear-deep); color: var(--pear-deep) }
+  .desc { font-family: Inter, sans-serif; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .n { font-size: 11.5px; color: var(--muted); background: var(--cream-2); padding: 2px 7px; border-radius: 6px }
+  .gh { opacity: 0; font-family: Inter, sans-serif; font-size: 11.5px; text-decoration: none; color: var(--pear-deep); margin-left: 6px }
+  .row:hover .gh { opacity: 1 }
+  .closed > .kids { display: none }
+  .hide { display: none !important }
+  mark { background: var(--pear-soft); color: inherit; border-radius: 3px }
+  .warn { display: none; margin-top: 14px; font-size: 13.5px; background: #FFF4D6; border: 1px solid #EBD9A6; padding: 10px 14px; border-radius: 12px }
+  .warn code { font-family: var(--mono); font-size: 12.5px }
+
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 13.5px }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, 1fr) }
+    .desc { display: none }
+    .legend { display: none }
+    .hero { padding-top: 48px }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><i>b</i>bhraman</a>
+  <nav class="nav"><a class="btn" href="#tree">Code map</a><a class="btn pri" id="ghRepo" href="#" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow"><b></b>Predictive tourist safety</span>
+    <h1>Bhraman<br><em>sees risk coming.</em></h1>
+    <div class="intro">
+      <p>Most safety apps are a panic button. Bhraman works out when someone is likely in danger, even if they never press anything.</p>
+      <p>Admins draw permanent danger zones; an AI widens and adds zones with the time of day, weather, sea state and local news.</p>
+      <p>Behaviour detection catches what an SOS can't: standing still at the water's edge, a sudden jump to vehicle speed, a missed check-in.</p>
+      <p>Alerts escalate on their own, from push to an AI voice call, emergency contacts and the nearest police station.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>87</b><span>automated tests passing</span></div>
+      <div class="stat"><b>70</b><span>scenarios on real weather data</span></div>
+      <div class="stat"><b>5</b><span>pilot sites across India</span></div>
+      <div class="stat"><b id="loc">3.2k</b><span>lines of TypeScript · React · SQL</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip">TypeScript</span><span class="chip">Node 22 · Fastify</span><span class="chip">PostgreSQL + PostGIS</span><span class="chip">Redis · BullMQ</span><span class="chip">Socket.IO</span><span class="chip">React 19 · Vite PWA</span><span class="chip">MapLibre · Terra Draw</span><span class="chip">Twilio voice</span><span class="chip">LLM news agent</span><span class="chip">Docker · GitHub Actions</span>
+    </div>
+    <div class="warn" id="warn">Showing links to a placeholder repo. Set <code>REPO</code> in <code>index.html</code>, or open this page with <code>?repo=your-user/bhraman</code>.</div>
+  </div>
+
+  <section>
+    <h2>How it comes together</h2>
+    <p class="sub">One GPS ping, end to end. Click a step to open its file.</p>
+    <div class="flow" id="flow"></div>
+  </section>
+
+  <section id="tree">
+    <h2>Code map</h2>
+    <p class="sub">Every file opens directly on GitHub.</p>
+    <div class="panel">
+      <div class="bar">
+        <label class="search">⌕<input id="q" placeholder="Search files or what they do…" autocomplete="off" /></label>
+        <div class="legend"><span><i style="background:var(--engine)"></i>engine</span><span><i style="background:var(--api)"></i>api</span><span><i style="background:var(--worker)"></i>worker</span><span><i style="background:var(--web)"></i>web</span></div>
+        <div class="tools"><button id="ex">Expand all</button> <button id="co">Collapse</button></div>
+      </div>
+      <div class="tree" id="t"></div>
+    </div>
+  </section>
+
+  <footer>Built by Dhreety · NIT Silchar, EIE ’27 · <a id="ghFoot" href="#" target="_blank" rel="noopener">View the repository</a></footer>
+</main>
+
+<script>
+// ── CONFIG ───────────────────────────────────────────────────────────────
+const REPO = 'jumon000/SIH2K25'
+const BRANCH = 'bhraman'
+// ─────────────────────────────────────────────────────────────────────────
+const qs = new URLSearchParams(location.search)
+const repo = qs.get('repo') || REPO, branch = qs.get('branch') || BRANCH
+const base = `https://github.com/${repo}`
+const blob = p => `${base}/blob/${branch}/${p}`, treeUrl = p => `${base}/tree/${branch}/${p}`
+if (repo.startsWith('YOUR-')) document.getElementById('warn').style.display = 'block'
+for (const id of ['ghRepo', 'ghFoot']) document.getElementById(id).href = base
+
+const FILES = [{"p": ".dockerignore", "d": "Docker build ignores", "n": 8}, {"p": ".env.example", "d": "Every env var, documented", "n": 33}, {"p": ".github/workflows/ci.yml", "d": "CI: build → 87 tests → replay → typecheck → migrate", "n": 19}, {"p": "Dockerfile", "d": "Multi-target image + single-service `app` target for Render", "n": 41}, {"p": "README.md", "d": "Full write-up: what, how, impact, tests, pitch", "n": 732}, {"p": "apps/api/migrations/001_init.sql", "d": "PostGIS schema + trigger: AI can’t touch base zones", "n": 218}, {"p": "apps/api/migrations/002_auth.sql", "d": "Password auth columns: username, scrypt hash, verified phone", "n": 6}, {"p": "apps/api/package.json", "d": "Package config", "n": 32}, {"p": "apps/api/src/auth.ts", "d": "JWT role guards", "n": 19}, {"p": "apps/api/src/config.ts", "d": "Validated env incl. demo OTP + single-service flags", "n": 27}, {"p": "apps/api/src/consumers.ts", "d": "Evaluate-queue worker inside the API", "n": 9}, {"p": "apps/api/src/db.ts", "d": "Postgres pool + actor-aware transactions", "n": 21}, {"p": "apps/api/src/index.ts", "d": "API entry: server, consumers, optional embedded worker", "n": 14}, {"p": "apps/api/src/password.ts", "d": "scrypt password hashing + constant-time verify", "n": 18}, {"p": "apps/api/src/queues.ts", "d": "BullMQ queues", "n": 11}, {"p": "apps/api/src/realtime.ts", "d": "Socket.IO rooms: user, admin, authority, location", "n": 30}, {"p": "apps/api/src/routes/admin.ts", "d": "Overview, Places search, zones, overrides, authorities", "n": 137}, {"p": "apps/api/src/routes/incidents.ts", "d": "Police queue, accept/dispatch/resolve, voice webhook", "n": 56}, {"p": "apps/api/src/routes/public.ts", "d": "Signup, password login, OTP, guardian link, health", "n": 79}, {"p": "apps/api/src/routes/replay.ts", "d": "Test harness into the real incident pipeline", "n": 22}, {"p": "apps/api/src/routes/user.ts", "d": "Pings, trips, check-in, I am safe, contacts, live status", "n": 85}, {"p": "apps/api/src/scripts/migrate.ts", "d": "Forward-only SQL migrator", "n": 17}, {"p": "apps/api/src/scripts/seed.ts", "d": "Seeds 5 sites, zones, authorities, admin user", "n": 30}, {"p": "apps/api/src/server.ts", "d": "Fastify bootstrap: plugins, routes, sockets", "n": 34}, {"p": "apps/api/src/services/conditions.ts", "d": "Weather, sea and official alerts at a moment", "n": 21}, {"p": "apps/api/src/services/evaluator.ts", "d": "Gathers context → calls the engine", "n": 54}, {"p": "apps/api/src/services/hashchain.ts", "d": "Tamper-evident SHA-256 incident timeline", "n": 23}, {"p": "apps/api/src/services/incidents.ts", "d": "Open/raise incident, pick police station, schedule ladder", "n": 64}, {"p": "apps/api/src/services/notify.ts", "d": "SMS + signed webhooks", "n": 19}, {"p": "apps/api/src/services/zonesRepo.ts", "d": "Zone rows ↔ engine zones", "n": 24}, {"p": "apps/api/tsconfig.json", "d": "Config", "n": 1}, {"p": "apps/web/index.html", "d": "Config", "n": 15}, {"p": "apps/web/package.json", "d": "Package config", "n": 32}, {"p": "apps/web/public/manifest.webmanifest", "d": "PWA manifest", "n": 2}, {"p": "apps/web/public/sw.js", "d": "Web-push service worker", "n": 6}, {"p": "apps/web/src/Admin.jsx", "d": "Command dashboard: India map, pulsing incident", "n": 162}, {"p": "apps/web/src/Authority.jsx", "d": "Police control-room hub", "n": 60}, {"p": "apps/web/src/Guardian.jsx", "d": "Public live-location page for contacts", "n": 31}, {"p": "apps/web/src/LiveMobile.jsx", "d": "Live phone app: location permission, GPS tracking, risk + alert screen", "n": 108}, {"p": "apps/web/src/Login.jsx", "d": "Sign in / create account with phone verification", "n": 94}, {"p": "apps/web/src/Mobile.jsx", "d": "Phone app: 3D-scroll home, alert, trip, contacts", "n": 161}, {"p": "apps/web/src/Studio.jsx", "d": "Zone Studio: draw, AI layer, overrides, time slider", "n": 167}, {"p": "apps/web/src/ZoneMap.jsx", "d": "Zone mini-map (base solid, AI dashed)", "n": 66}, {"p": "apps/web/src/data.js", "d": "Risk levels + demo data", "n": 43}, {"p": "apps/web/src/index.css", "d": "Design system", "n": 217}, {"p": "apps/web/src/lib/api.js", "d": "REST, sockets, session, live GPS tracking + offline buffer", "n": 71}, {"p": "apps/web/src/main.jsx", "d": "Router + login guard: mobile, command, studio, authority, guardian", "n": 41}, {"p": "apps/web/vite.config.js", "d": "Config", "n": 7}, {"p": "apps/worker/package.json", "d": "Package config", "n": 20}, {"p": "apps/worker/src/agents/newsAgent.ts", "d": "LLM reads news → temporary hotspot zones", "n": 67}, {"p": "apps/worker/src/env.ts", "d": "Env, DB, Redis, socket emitter", "n": 29}, {"p": "apps/worker/src/index.ts", "d": "Worker entry: all jobs + schedules", "n": 34}, {"p": "apps/worker/src/jobs/checkin.ts", "d": "Missed check-in → re-score now", "n": 14}, {"p": "apps/worker/src/jobs/escalation.ts", "d": "Push → call → SMS → police → district", "n": 75}, {"p": "apps/worker/src/jobs/geofence.ts", "d": "AI adjustments every 15 min", "n": 33}, {"p": "apps/worker/src/sources/news.ts", "d": "Google News RSS + GDELT ingest", "n": 29}, {"p": "apps/worker/src/sources/openMeteo.ts", "d": "Weather + marine forecast ingest", "n": 26}, {"p": "apps/worker/src/sources/sachet.ts", "d": "NDMA SACHET official alerts (IMD, INCOIS)", "n": 35}, {"p": "apps/worker/src/voice/checkCall.ts", "d": "AI voice check-call, English + Hindi", "n": 35}, {"p": "apps/worker/tsconfig.json", "d": "Config", "n": 1}, {"p": "docker-compose.yml", "d": "Whole stack locally: PostGIS, Redis, api, worker, web", "n": 25}, {"p": "docs/screenshots", "d": "Field-test + UI screenshots", "n": 0, "dir": true}, {"p": "docs/test-matrix.csv", "d": "Full test matrix with real conditions", "n": 71}, {"p": "docs/test-results.md", "d": "All 70 results", "n": 72}, {"p": "package.json", "d": "npm workspaces + root scripts (build, test, replay)", "n": 24}, {"p": "packages/engine/package.json", "d": "Package config", "n": 11}, {"p": "packages/engine/src/aiRules.ts", "d": "Conditions → AI zone adjustments; news → hotspots", "n": 44}, {"p": "packages/engine/src/behaviour.ts", "d": "12 behaviour detectors + GPS cleaning", "n": 138}, {"p": "packages/engine/src/demo/locations.ts", "d": "5 pilot sites, 27 base zones", "n": 57}, {"p": "packages/engine/src/escalation.ts", "d": "Escalation ladder per level", "n": 29}, {"p": "packages/engine/src/evaluate.ts", "d": "The one call: score, level, reasons, zone", "n": 40}, {"p": "packages/engine/src/index.ts", "d": "Public exports", "n": 10}, {"p": "packages/engine/src/replay/scenarios.ts", "d": "70 test scenarios → runCase()", "n": 134}, {"p": "packages/engine/src/risk.ts", "d": "Score bands + night and weather/sea points", "n": 36}, {"p": "packages/engine/src/track.ts", "d": "Deterministic synthetic GPS tracks", "n": 66}, {"p": "packages/engine/src/types.ts", "d": "Domain types: Zone, Conditions, Ping, Evaluation", "n": 86}, {"p": "packages/engine/src/zones.ts", "d": "Merges base + AI + override layers at any moment", "n": 90}, {"p": "packages/engine/test/behaviour.test.ts", "d": "Detector unit tests", "n": 28}, {"p": "packages/engine/test/fixtures/replay-cases.json", "d": "Real Open-Meteo conditions per case", "n": 1704}, {"p": "packages/engine/test/replay.test.ts", "d": "20 field + 50 simulated replays", "n": 28}, {"p": "packages/engine/test/risk.test.ts", "d": "Scoring unit tests", "n": 33}, {"p": "packages/engine/test/zones.test.ts", "d": "Layer rules: AI can’t shrink base", "n": 48}, {"p": "packages/engine/tsconfig.json", "d": "Config", "n": 1}, {"p": "packages/shared/package.json", "d": "Package config", "n": 11}, {"p": "packages/shared/src/index.ts", "d": "Queue names, Zod DTOs, socket events, canonical hashing", "n": 62}, {"p": "packages/shared/tsconfig.json", "d": "Config", "n": 1}, {"p": "render.yaml", "d": "Render Blueprint: free web + Postgres + Key Value", "n": 44}, {"p": "tools/replay/package.json", "d": "Package config", "n": 9}, {"p": "tools/replay/src/cli.ts", "d": "Replay runner: report · one · live", "n": 39}, {"p": "tools/replay/tsconfig.json", "d": "Config", "n": 1}, {"p": "tsconfig.base.json", "d": "Shared strict TypeScript config", "n": 13}]
+const layer = p => p.startsWith('packages/engine') ? 'engine' : p.startsWith('apps/api') ? 'api' : p.startsWith('apps/worker') ? 'worker' : p.startsWith('apps/web') ? 'web' : 'other'
+const FOLDER_DESC = { 'packages': 'Shared libraries', 'packages/engine': 'The brain: pure risk engine, no I/O', 'packages/shared': 'Contracts shared by every service', 'apps': 'Deployable services', 'apps/api': 'REST + realtime API', 'apps/worker': 'Background jobs: escalation, AI, ingest', 'apps/web': 'React PWA: phone, dashboards, studio', 'tools/replay': 'Replay test runner', 'docs': 'Results and screenshots', '.github': 'CI' }
+
+// build nested tree
+const root = { name: '', path: '', dirs: {}, files: [] }
+for (const f of FILES) {
+  const parts = f.p.split('/'); let node = root
+  const last = f.dir ? parts.length : parts.length - 1
+  for (let i = 0; i < last; i++) { const seg = parts[i]; const path = parts.slice(0, i + 1).join('/'); node = node.dirs[seg] ??= { name: seg, path, dirs: {}, files: [] } }
+  if (f.dir) node.desc = f.d; else node.files.push({ ...f, name: parts.at(-1) })
+}
+const ORDER = ['packages', 'apps', 'tools', 'docs', '.github']
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))
+const indent = d => '<span class="indent"></span>'.repeat(d)
+function render(node, depth) {
+  const dirs = Object.values(node.dirs).sort((a, b) => depth === 0 ? (ORDER.indexOf(a.name) + 99 * (ORDER.indexOf(a.name) < 0)) - (ORDER.indexOf(b.name) + 99 * (ORDER.indexOf(b.name) < 0)) : a.name.localeCompare(b.name))
+  let h = ''
+  for (const d of dirs) {
+    const desc = node === root ? FOLDER_DESC[d.path] : (FOLDER_DESC[d.path] || d.desc || '')
+    h += `<div class="dir ${depth > 1 ? 'closed' : ''}" data-path="${d.path}">
+      <div class="row"><span class="name">${indent(depth)}<span class="tw">▾</span><span class="ic" style="background:var(--${layer(d.path + '/')})"></span><span>${esc(d.name)}/</span><a class="gh" href="${treeUrl(d.path)}" target="_blank" rel="noopener">GitHub ↗</a></span><span class="desc">${esc(desc || '')}</span><span></span></div>
+      <div class="kids">${render(d, depth + 1)}</div></div>`
+  }
+  for (const f of node.files.sort((a, b) => a.name.localeCompare(b.name)))
+    h += `<div class="file" data-path="${f.p}" data-desc="${esc(f.d.toLowerCase())}"><div class="row"><span class="name">${indent(depth)}<span class="tw"></span><span class="ic" style="background:var(--${layer(f.p)});opacity:.55"></span><a href="${blob(f.p)}" target="_blank" rel="noopener">${esc(f.name)}</a></span><span class="desc">${esc(f.d)}</span>${f.n ? `<span class="n">${f.n}</span>` : '<span></span>'}</div></div>`
+  return h
+}
+const T = document.getElementById('t')
+T.innerHTML = render(root, 0)
+T.addEventListener('click', e => { const tw = e.target.closest('.tw'); if (!tw || e.target.closest('a')) return; tw.closest('.dir')?.classList.toggle('closed') })
+T.querySelectorAll('.dir > .row').forEach(r => r.addEventListener('click', e => { if (!e.target.closest('a')) r.parentElement.classList.toggle('closed') }))
+document.getElementById('ex').onclick = () => T.querySelectorAll('.dir').forEach(d => d.classList.remove('closed'))
+document.getElementById('co').onclick = () => T.querySelectorAll('.dir').forEach((d, i) => d.dataset.path.includes('/') && d.classList.add('closed'))
+
+// search: filter files by path or description, open matching folders
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase()
+  T.querySelectorAll('.file').forEach(f => f.classList.toggle('hide', !!q && !f.dataset.path.toLowerCase().includes(q) && !f.dataset.desc.includes(q)))
+  T.querySelectorAll('.dir').forEach(d => {
+    const any = d.querySelector('.file:not(.hide)')
+    d.classList.toggle('hide', !!q && !any && !d.dataset.path.toLowerCase().includes(q))
+    if (q && any) d.classList.remove('closed')
+  })
+})
+
+// flow strip
+const FLOW = [['Phone sends GPS', 'apps/web/src/lib/api.js'], ['POST /v1/pings', 'apps/api/src/routes/user.ts'], ['Evaluator gathers context', 'apps/api/src/services/evaluator.ts'], ['Engine scores risk', 'packages/engine/src/evaluate.ts'], ['Incident + evidence chain', 'apps/api/src/services/incidents.ts'], ['Escalation ladder', 'apps/worker/src/jobs/escalation.ts'], ['Phone · dashboard · police light up', 'apps/api/src/realtime.ts']]
+document.getElementById('flow').innerHTML = FLOW.map(([t, p], i) => `${i ? '<span class="arrow">→</span>' : ''}<div class="step"><a href="${blob(p)}" target="_blank" rel="noopener">${t}<small>${p.split('/').slice(-2).join('/')}</small></a></div>`).join('')
+</script>
+</body>
+</html>
