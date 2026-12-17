@@ -13,6 +13,13 @@ const Env = z.object({
   TWILIO_VERIFY_SID: z.string().optional(),
   TWILIO_FROM: z.string().optional(),
   GOOGLE_MAPS_API_KEY: z.string().optional(),
+  OTP_MODE: z.enum(['twilio', 'demo']).default('twilio'),   // demo = fixed code, no SMS. Never use with real public users.
+  DEMO_OTP_CODE: z.string().regex(/^\d{6}$/).optional(),
+  DEMO_PHONES: z.string().default(''),                       // comma list; empty = any phone may use the demo code
+  SEED_ADMIN_PHONE: z.string().optional(),
+  SEED_ON_BOOT: z.enum(['0','1','true','false']).default('false').transform(v => v === '1' || v === 'true'),
+  EMBED_WORKER: z.enum(['0','1','true','false']).default('false').transform(v => v === '1' || v === 'true'),           // run BullMQ workers inside the API process (single free service)
+  WEB_DIR: z.string().optional(),                            // serve the built web app from this directory
   REPLAY_TOKEN: z.string().optional(),            // enables /v1/replay for the harness
 })
 
