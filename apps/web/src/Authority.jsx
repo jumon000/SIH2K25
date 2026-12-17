@@ -13,11 +13,11 @@ const DEMO = [
 const fmt = iso => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
 export default function Authority() {
-  const [list, setList] = useState(DEMO)
-  const [sel, setSel] = useState(DEMO[0])
+  const [list, setList] = useState(live ? [] : DEMO)
+  const [sel, setSel] = useState(live ? null : DEMO[0])
   useEffect(() => {
     if (!live) return
-    api('/v1/incidents').then(r => { setList(r); setSel(r[0]) })
+    api('/v1/incidents').then(r => { setList(r); setSel(r[0] ?? null) })
     const s = rt(); s?.on('incident', i => setList(l => [i, ...l.filter(x => x.id !== i.id)]))
     return () => s?.off('incident')
   }, [])

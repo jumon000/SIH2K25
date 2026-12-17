@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { geoMercator, geoPath, geoArea } from 'd3-geo'
 import { Thermometer, LayoutGrid, Map as MapIcon, Siren, Shield, Settings, PenTool, CheckCircle2, Circle, Loader2, Building2, CloudRain, Wind, Waves, Sunset } from 'lucide-react'
@@ -6,14 +6,44 @@ import indiaRaw from './india.json'
 // d3 needs clockwise rings; flip any feature that covers the whole sphere
 const flip = g => ({ ...g, coordinates: g.type === 'Polygon' ? g.coordinates.map(r => [...r].reverse()) : g.coordinates.map(p => p.map(r => [...r].reverse())) })
 const india = { type: 'GeometryCollection', geometries: (indiaRaw.geometries || indiaRaw.features.map(f => f.geometry)).map(g => geoArea(g) > 2 * Math.PI ? flip(g) : g) }
-import { SITES, LEVELS, getTest } from './data'
+import { SITES as DEMO_SITES, SAMPLE, LEVELS, getTest } from './data'
+import { api, live, rt, logout } from './lib/api'
 import ZoneMap from './ZoneMap'
 
 const W = 900, H = 820
 const ICON = { Rain: CloudRain, Gusts: Wind, Waves: Waves, Sunset: Sunset, Temp: Thermometer }
 
+const RANK = { SAFE: 0, ADVISORY: 1, WARNING: 2, CRITICAL: 3 }
+const initials = n => (n || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase()
+
+/** Shape a live incident into the object the (approved) dashboard layout already renders. */
+function liveTest(inc, sites) {
+  const base = { ...SAMPLE, level: 'SAFE', id: 'LIVE', mode: 'Live', site: sites[0]?.key, conditions: [], risk: [{ k: 'No active alerts', v: 0 }], escalation: [], aiNote: '', sky: '', headline: 'No active alerts', map: { coast: null },
+    loc: 'All locations', dateLabel: new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }), time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }), user: { name: '—', initials: '—', id: '' } }
+  if (!inc) return base
+  const comps = inc.components && typeof inc.components === 'object' ? Object.entries(inc.components).filter(([, v]) => typeof v === 'number' && v > 0).map(([k, v]) => ({ k: k[0].toUpperCase() + k.slice(1), v })) : []
+  const loc = sites.find(s => s.key === inc.location_id)
+  const step = (label, s) => ({ t: '', label, s })
+  const open = inc.status === 'open'
+  return { ...base, level: inc.level, id: String(inc.id).slice(0, 8), site: inc.location_id, siteName: loc?.name, loc: `${loc?.name ?? inc.location_id} · ${inc.status}`, lat: inc.lat, lon: inc.lon,
+    user: { name: inc.user_name || 'Traveller', initials: initials(inc.user_name), id: String(inc.user_id).slice(0, 8) }, headline: (inc.reasons || [])[0] || 'Alert raised', why: inc.reasons || [],
+    risk: comps.length ? comps : [{ k: 'Score', v: Math.round(inc.score) }],
+    escalation: [step('Alert detected', 'done'), step('Push sent to user', 'done'), step('Authority notified', open ? 'active' : 'done'), step(inc.status === 'resolved' || inc.status === 'false_alarm' ? 'Closed: ' + inc.status : 'Awaiting acknowledgement', open ? 'pending' : 'done')] }
+}
+
 export default function Admin() {
-  const t = getTest()
+  const [ov, setOv] = useState(null)
+  useEffect(() => {
+    if (!live) return
+    const load = () => api('/v1/admin/overview').then(setOv).catch(() => {})
+    load()
+    const s = rt(); s?.on('incident', load); s?.on('incident:step', load)
+    const i = setInterval(load, 15000)
+    return () => { s?.off('incident', load); s?.off('incident:step', load); clearInterval(i) }
+  }, [])
+  const SITES = live ? (ov?.locations ?? []).map(l => ({ key: l.id, name: l.name, state: l.state, lat: l.lat, lon: l.lon, users: l.users })) : DEMO_SITES
+  const top = live ? [...(ov?.incidents ?? [])].sort((a, b) => RANK[b.level] - RANK[a.level])[0] : null
+  const t = live ? liveTest(top, SITES) : getTest()
   const L = LEVELS[t.level]
   const alert = t.level !== 'SAFE'
   const { path, proj } = useMemo(() => {
@@ -65,7 +95,7 @@ export default function Admin() {
               )
             })}
             {(() => {
-              const s = SITES.find(s => s.key === t.site); const [x, y] = proj([s.lon, s.lat])
+              const s = SITES.find(s => s.key === t.site); if (!s) return null; const [x, y] = proj([s.lon, s.lat])
               if (!alert) return null
               const right = x < W - 330
               const lx = right ? x + 70 : x - 320, ly = y - 92
