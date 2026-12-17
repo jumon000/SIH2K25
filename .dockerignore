@@ -1,0 +1,8 @@
+node_modules
+**/node_modules
+**/dist
+.git
+dump.rdb
+.env
+.env.*
+!.env.example

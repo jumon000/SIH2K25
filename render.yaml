@@ -1,0 +1,44 @@
+# Render Blueprint: one free web service (API + web + embedded worker) + free Postgres + free Key Value.
+# Secrets are set in the Render dashboard (sync: false), never committed.
+services:
+  - type: web
+    name: bhraman
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerTarget: app            # if your Render version ignores this, set "Docker build target" in the dashboard
+    region: singapore
+    plan: free
+    branch: bhraman
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: bhraman-db, property: connectionString }
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: bhraman-kv, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OTP_MODE
+        value: demo
+      - key: DEMO_OTP_CODE
+        sync: false
+      - key: SEED_ADMIN_USERNAME
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PUBLIC_WEB_URL
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+databases:
+  - name: bhraman-db
+    region: singapore
+    plan: free
+keyValues:
+  - name: bhraman-kv
+    region: singapore
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: noeviction

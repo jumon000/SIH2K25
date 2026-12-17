@@ -11,3 +11,5 @@ daywise.txt
 # Claude Code context – local only
 CONTEXT.txt
 CLAUDE.md
+
+dump.rdb

@@ -3,6 +3,7 @@ import cors from '@fastify/cors'
 import jwt from '@fastify/jwt'
 import rateLimit from '@fastify/rate-limit'
 import formbody from '@fastify/formbody'
+import fstatic from '@fastify/static'
 import { ZodError } from 'zod'
 import { env } from './config.js'
 import { attachRealtime } from './realtime.js'
@@ -27,6 +28,7 @@ export async function buildServer() {
   await app.register(adminRoutes)
   await app.register(incidentRoutes)
   await app.register(replayRoutes)
+  if (env.WEB_DIR) await app.register(fstatic, { root: env.WEB_DIR })   // built web app, same origin as the API
   attachRealtime(app)
   return app
 }
