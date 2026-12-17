@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { BaseZoneIn, OverrideIn, EV } from '@bhraman/shared'
 import { effectiveZones } from '@bhraman/engine'
-import { admins, type App } from '../auth.js'
+import { admins, superAdmin, type App } from '../auth.js'
 import { q, tx } from '../db.js'
 import { env } from '../config.js'
 import { zonesFor } from '../services/zonesRepo.js'
@@ -123,5 +123,15 @@ export default async function adminRoutes(app: App) {
     const [r] = await q(`INSERT INTO authorities(name,kind,location,phone,sms,webhook_url,webhook_secret,escalate_to,ack_sla_sec) VALUES ($1,$2,ST_SetSRID(ST_Point($3,$4),4326),$5,$6,$7,$8,$9,$10) RETURNING id`,
       [a.name, a.kind, a.lon, a.lat, a.phone ?? null, a.sms ?? null, a.webhookUrl ?? null, a.webhookSecret ?? null, a.escalateTo ?? null, a.ackSlaSec])
     return r
+  })
+
+  /** Super-admin creates/updates a staff login (e.g. an authority operator). Phone is the login. */
+  app.post('/v1/admin/users', { onRequest: superAdmin }, async req => {
+    const b = z.object({ phone: z.string().regex(/^\+\d{10,15}$/), name: z.string().optional(), role: z.enum(['user', 'site_admin', 'authority', 'super_admin']), authorityId: z.string().uuid().optional() }).parse(req.body)
+    if (b.role === 'authority' && !b.authorityId) throw Object.assign(new Error('authorityId required for role authority'), { statusCode: 400 })
+    const [u] = await q(`INSERT INTO users(phone,name,role,authority_id) VALUES ($1,$2,$3,$4)
+      ON CONFLICT (phone) DO UPDATE SET role=EXCLUDED.role, authority_id=EXCLUDED.authority_id, name=COALESCE(EXCLUDED.name, users.name) RETURNING id, phone, role, authority_id`,
+      [b.phone, b.name ?? null, b.role, b.authorityId ?? null])
+    return u
   })
 }

@@ -19,6 +19,6 @@ export async function zonesFor(locationId: string, at = new Date()) {
 
 /** Locations whose base zones are near a point (cheap prefilter before the engine runs). */
 export async function locationsNear(lon: number, lat: number, meters = 3000) {
-  return q<{ id: string; tz: string }>(`SELECT DISTINCT l.id, l.tz FROM locations l JOIN zones z ON z.location_id=l.id
+  return q<{ id: string; tz: string; name: string }>(`SELECT DISTINCT l.id, l.tz, l.name FROM locations l JOIN zones z ON z.location_id=l.id
      WHERE l.live AND ST_DWithin(z.geom::geography, ST_SetSRID(ST_Point($1,$2),4326)::geography, $3)`, [lon, lat, meters])
 }

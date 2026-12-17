@@ -6,6 +6,7 @@ import { pool, q } from '../db.js'
 import { queues } from '../queues.js'
 import { setStatus } from '../services/incidents.js'
 import { env } from '../config.js'
+import { redis } from '../queues.js'
 
 export default async function userRoutes(app: App) {
   app.addHook('onRequest', anyUser)
@@ -15,6 +16,12 @@ export default async function userRoutes(app: App) {
     const contacts = await q(`SELECT id, name, phone, relation, position FROM emergency_contacts WHERE user_id=$1 ORDER BY position`, [req.user.sub])
     const [trip] = await q(`SELECT id, title, checkin_at, location_id FROM trips WHERE user_id=$1 AND ended_at IS NULL ORDER BY started_at DESC LIMIT 1`, [req.user.sub])
     return { ...u, contacts, trip: trip ?? null }
+  })
+
+  /** Latest evaluation for the home screen (written by the evaluator on every run, SAFE included). */
+  app.get('/v1/me/status', async req => {
+    const raw = await redis.get(`status:${req.user.sub}`)
+    return raw ? JSON.parse(raw) : { level: 'SAFE', score: 0, reasons: [], zone: null, location: null, at: null }
   })
 
   app.put('/v1/me/contacts', async req => {

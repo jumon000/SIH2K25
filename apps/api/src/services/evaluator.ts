@@ -4,6 +4,7 @@ import { zonesFor, locationsNear } from './zonesRepo.js'
 import { conditionsAt, localHHMM } from './conditions.js'
 import { upsertIncident } from './incidents.js'
 import { redis } from '../queues.js'
+import { emit } from '../realtime.js'
 
 /** Re-score one user from their last 40 minutes of pings. Called by the `evaluate` queue after each batch. */
 export async function evaluateUser(userId: string, now = new Date()) {
@@ -15,7 +16,12 @@ export async function evaluateUser(userId: string, now = new Date()) {
   if (!last) return null
 
   const [loc] = await locationsNear(last.lon, last.lat)
-  if (!loc) return null
+  if (!loc) {   // outside every pilot site: still tell the phone we are tracking
+    const status = { level: 'SAFE', score: 0, reasons: [], zone: null, location: null, lat: last.lat, lon: last.lon, acc: last.acc ?? null, at: new Date(last.t).toISOString() }
+    await redis.set(`status:${userId}`, JSON.stringify(status), 'EX', 3600)
+    emit(`user:${userId}`, 'status', status)
+    return null
+  }
 
   const [trip] = await q(`SELECT EXTRACT(EPOCH FROM checkin_at)*1000 AS checkin, checked_in_at, mode, ST_AsGeoJSON(corridor)::json AS corridor
       FROM trips WHERE user_id=$1 AND ended_at IS NULL ORDER BY started_at DESC LIMIT 1`, [userId])
@@ -40,5 +46,9 @@ export async function evaluateUser(userId: string, now = new Date()) {
   const ev = evaluate({ zones, pings: cleanPings, ctx, conditions, now: now.getTime(), localTime: localHHMM(now, loc.tz),
     crowdNearby: crowd, isChild: user?.is_minor, group: group.length > 1 ? group : undefined })
   const incident = await upsertIncident({ userId, locationId: loc.id, ev, lon: last.lon, lat: last.lat })
+  const status = { level: ev.level, score: ev.score, reasons: ev.reasons, zone: ev.zone ? { id: ev.zone.id, name: ev.zone.name, kind: ev.zone.kind } : null,
+    location: { id: loc.id, name: loc.name }, lat: last.lat, lon: last.lon, acc: last.acc ?? null, at: new Date(last.t).toISOString(), incidentId: incident?.id ?? null }
+  await redis.set(`status:${userId}`, JSON.stringify(status), 'EX', 3600)
+  emit(`user:${userId}`, 'status', status)
   return { ev, incident }
 }
