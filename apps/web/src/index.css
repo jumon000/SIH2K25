@@ -195,3 +195,23 @@ button { font: inherit; border: 0; cursor: pointer }
 .share { padding: 14px; margin-top: 14px; display: flex; flex-direction: column; gap: 4px } .share small { color: #8b93a3; font-size: 12px; margin-bottom: 8px }
 .guardian .eyebrow.g { color: color-mix(in srgb, var(--c) 60%, #fff); text-align: center; margin-top: 22px }
 .guardian .btns a { height: 54px; border-radius: 18px; font-weight: 700; font-size: 16px; display: grid; place-items: center; text-decoration: none }
+
+/* ---------------- login + live screens ---------------- */
+.lin { width: 100%; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; font-size: 20px; font-weight: 700; letter-spacing: .02em }
+.lerr { color: #fb7185; font-size: 13px; margin-top: 10px; text-align: center }
+.otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px }
+.otp input { height: 58px; text-align: center; font-size: 24px; font-weight: 700; color: #fff; outline: 0; border-radius: 14px }
+.otp input:focus { border-color: #34d399 }
+.b-start:disabled { opacity: .55 }
+.linkb { display: block; width: 100%; margin-top: 12px; background: transparent; color: #9aa3b2; font-size: 14px }
+.iconb { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.07); color: #cfd5df; display: grid; place-items: center }
+.livecard { padding: 6px 16px; margin-top: 14px }
+.lrow { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 14px; color: #9aa3b2; border-bottom: 1px solid rgba(255,255,255,.06) }
+.lrow:last-child { border: 0 } .lrow b { color: #fff; text-align: right }
+.keep { font-size: 11.5px; color: #6b7385; text-align: center; margin: 16px 6px 90px; line-height: 1.45 }
+.phone .btns { margin-top: 16px }
+/* real phones: fill the screen instead of the 390x844 mock frame */
+@media (max-width: 480px) { .phone { width: 100%; height: 100dvh } .sos { bottom: calc(26px + env(safe-area-inset-bottom)) } }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin: 12px 0 4px; border-radius: 16px; background: rgba(255,255,255,.06) }
+.seg button { height: 40px; border-radius: 12px; background: transparent; color: #9aa3b2; font-weight: 600; font-size: 14px }
+.seg button.on { background: #fff; color: #0b0e14 }
